@@ -14,15 +14,21 @@ body {
 
 .title{
     position:absolute;
-    top:5%;
+    top:10%;
     width:100%;
     text-align:center;
 }
 
 .title h1{
-    font-size: 55px;
+    font-size: 70px;
     margin:0;
     color:rgb(255, 255, 255);
+}
+
+.words{
+    display:flex;
+    justify-content: center;
+    gap:15px;
 }
 
 .title h1:last-of-type{
@@ -33,6 +39,7 @@ body {
     font-size: 14px;
     color:rgb(173, 216, 230);
     margin: 10px 0 0 0;
+    font-weight:bold;
 }
 
 .VisualforScreen{
