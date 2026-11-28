@@ -36,7 +36,10 @@ body {
 }
 
 .title p{
-    font-size: 14px;
+    position:absolute;
+    top:60%;
+    left:28%;
+    font-size: 25px;
     color:rgb(173, 216, 230);
     font-weight:bold;
 }
@@ -258,7 +261,9 @@ body {
 }
 
 .Player img{
-    width:250px;
+    width:280px;
     height:auto;
     position:absolute;
+    left:35%;
+    top:-50%;
 }
