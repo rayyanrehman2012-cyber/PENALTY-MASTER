@@ -80,8 +80,5 @@ body {
         rgb(55,105,145) 11px,
         transparent 12px) 
     ;
-
-    transform:perspective(500px) rotateY(-8deg);
 }
-
 
