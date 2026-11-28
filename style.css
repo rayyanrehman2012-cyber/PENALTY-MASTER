@@ -1,3 +1,12 @@
+.MainMenu {
+    display:none;
+}
+
+.instructionScreen {
+    display:block;
+}
+
+
 body {
     background-color:rgb(7, 29, 53);
     font-family: "Baloo 2", sans-serif;
@@ -208,9 +217,7 @@ body {
         rgb(55,105,145) 11px,
         rgb(55,105,145) 12px) 
     ;
-
     transform: perspective(100px) rotateY(20deg);
-
 }
 
 .buttons{
@@ -238,7 +245,6 @@ body {
     border-radius:15px;
     cursor:pointer;
     transition: 0.4s ease;
-
 }
 
 #instructionsButton{
@@ -266,4 +272,71 @@ body {
     position:absolute;
     left:35%;
     top:-50%;
+}
+
+.HowTO{
+    font-size :70px;
+    text-align: center;
+    margin-top:50px;
+    font-family: 'Baloo 2',sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    color: #f4f4f7;
+    transform: rotate(-3deg);
+}
+
+.Controls{
+    display:flex;
+    justify-content:center;
+    gap:70px;
+    margin-top:30;
+}
+
+.userInput{
+    line-height: 1.1;
+    width:200px;
+    height:60px;
+    background: linear-gradient(165deg,#ffffff, rgb(171, 228, 165));
+    color:rgb(69, 211, 52);
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    font-size:20px;
+    font-weight:bold;
+    font-family: 'baloo 2',sans-serif;
+    box-shadow:-5px 5px 0px rgb(0,0,0,0.5);
+}
+
+.lables{
+    display:flex;
+    position: absolute;
+    top:32%;
+    left:15%;
+    justify-content: center;
+    gap:120px;
+    margin-top:-5px;
+    color:#ffffff;
+    font-family: 'Baloo', Arial, Helvetica, sans-serif;
+    font-size:18px;
+    font-weight: bold;
+}
+
+.instructionUnderline{
+    width:300px;
+    height:12px;
+    margin: -80px auto 0;
+    margin-bottom:60px;
+    position:relative;
+    transform:rotate(-3.5deg);
+}
+
+.instructionUnderline::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    height:12px;
+    background: linear-gradient(to right, transparent 0%, #f4f4f7 35%);
+    border: radius 50%;
 }
