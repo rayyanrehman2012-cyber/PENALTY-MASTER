@@ -11,3 +11,34 @@ body {
     height:100vh;
     position:relative;
 }
+
+.title{
+    position:absolute;
+    top:5%;
+    width:100%;
+    text-align:center;
+}
+
+.title h1{
+    font-size: 55px;
+    margin:0;
+    color:rgb(255, 255, 255);
+}
+
+.title h1:last-of-type{
+    color:rgb(69, 211, 52)
+}
+
+.title p{
+    font-size: 14px;
+    color:rgb(173, 216, 230);
+    margin: 10px 0 0 0;
+}
+
+.VisualforScreen{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:35%;
+    background-color:rgb(49, 141, 61);
+}
