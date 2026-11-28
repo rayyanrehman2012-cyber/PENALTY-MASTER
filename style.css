@@ -2,7 +2,7 @@
     display:none;
 }
 
-.instructionScreen {
+.InstructionsPage {
     display:block;
 }
 
@@ -12,7 +12,6 @@ body {
     font-family: "Baloo 2", sans-serif;
     margin:0;
     color:white;
-
 }
 
 .MainMenu {
@@ -289,7 +288,7 @@ body {
     display:flex;
     justify-content:center;
     gap:70px;
-    margin-top:30;
+    margin-top:30px;
 }
 
 .userInput{
@@ -310,16 +309,18 @@ body {
 
 .lables{
     display:flex;
-    position: absolute;
-    top:32%;
-    left:15%;
     justify-content: center;
-    gap:120px;
+    gap:70px;
     margin-top:-5px;
     color:#ffffff;
-    font-family: 'Baloo', Arial, Helvetica, sans-serif;
+    font-family: 'Baloo 2', Arial, Helvetica, sans-serif;
     font-size:18px;
     font-weight: bold;
+}
+
+.lables span{
+    width:200px;
+    text-align:center;
 }
 
 .instructionUnderline{
@@ -338,5 +339,5 @@ body {
     right:0;
     height:12px;
     background: linear-gradient(to right, transparent 0%, #f4f4f7 35%);
-    border: radius 50%;
+    border-radius: 50%;
 }
