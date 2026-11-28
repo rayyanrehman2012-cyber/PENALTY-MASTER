@@ -295,8 +295,8 @@ body {
     line-height: 1.1;
     width:200px;
     height:60px;
-    background: linear-gradient(165deg,#ffffff, rgb(171, 228, 165));
-    color:rgb(69, 211, 52);
+    background: linear-gradient(165deg,#064d26, rgb(46, 93, 41));
+    color:rgb(246, 248, 246);
     border-radius:12px;
     display:flex;
     justify-content:center;
@@ -338,6 +338,42 @@ body {
     left:0;
     right:0;
     height:12px;
-    background: linear-gradient(to right, transparent 0%, #f4f4f7 35%);
+    background: linear-gradient(to right, transparent 0%, #658473 35%);
     border-radius: 50%;
+}
+
+.instructionObjective{
+    display:flex;
+    justify-content: center;
+    text-align: center;
+    gap:35px;
+    margin-top:30px;
+    color:#f4f4f7;
+    font-family: 'Baloo';
+    font-size:15px;
+    font-weight:bold;
+    text-align: cneter;
+    align-items: center;
+    margin:auto;
+    margin-top: 50px;
+    height:60px;
+    width:60%;
+    border-radius:15px;
+    background-color:#064d26;
+}
+
+.BackButtonInstructionScreen{
+    position:absolute;
+    top:25px;
+    left:25px;
+    padding:8px 20px;
+    border:none;
+    border-radius:18px;
+    background: #064d26;
+    color: #f4f4f7;
+    font-size: 18px;
+    font-weight: bold;
+    cursor:pointer;
+    box-shadow:-5px 5px 0px rgba(0,00,0.3);
+    
 }
