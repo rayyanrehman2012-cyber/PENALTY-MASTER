@@ -24,10 +24,12 @@ const mainMenuButton = document.querySelector("#mainMenuButton");// this is tjhe
 
 
 
+
 // the are other menues or screen in the game, ( they come under diffferent screens which is why there seperates)
 const PauseOverlayScreen = document.querySelector(".PauseOverlayScreen");// this is the pause overly or the screen that shows up when the game s paused(the background)
 const GameStart = document.querySelector(".GameStart");// this is the game starting page, that shows hup before the game starts 
 const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
+
 
 
 
@@ -92,11 +94,23 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     GameStart.style.display="flex";// hide 
     pauseMenu.style.display="none";// hide 
     pauseButton.style.display="none"; // show
-
 })
 
 mainMenuButton.addEventListener("click", function(){// if the main menu button is clicked then 
     scoreScreen.style.display="none";// hide this page;
     gamePage.style.display="none";// hide this page;
     MainMenu.style.display="block";// show this page 
+})
+
+let buttonClickSound = new Audio("AUDIOS/Click.mp3")// hold the sound file 
+function playButtonClickedAudio() {
+    buttonClickSound.currentTime= 0;// the time to play at 
+    buttonClickSound.play();// play the sound 
+    buttonClickSound.volume(1);// the volume of the sound 
+}
+
+document.querySelectorAll("button").forEach(function(button){ // find all the button and run this loop for each of them 
+    button.addEventListener("click", function(){ // if any button is clicked 
+        playButtonClickedAudio(); // use this function 
+    })
 })
