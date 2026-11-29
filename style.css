@@ -502,7 +502,7 @@ body {
     height:52px;
     border: 2px;
     border-radius: 15px;
-    background: rgb(6, 77, 38);
+    background: rgb(0, 102, 46);
     color:white;
     font-family: 'Baloo 2', sans-serif;
     font-size: 28px;
@@ -514,4 +514,54 @@ body {
 .pauseButton:hover{
     background: rgb(0, 74, 25);
     transform:scale(1.1);
+}
+
+.pauseButton:active{
+    transform: scale(1.1);
+    background:rgb(0, 126, 57)
+}
+
+.pauseMenu{
+    display: none;
+    position: absolute;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width:450px;
+    padding:30px;
+    background:rgb(0, 74, 25);
+    border-radius:25px;
+    text-align: center;
+    z-index: 20;
+    font-family: 'Baloo 2', sans-serif;
+}
+
+.pauseMenu h2{
+    margin:0 0 20px;
+    font-size:38px;
+    font-weight:800;
+    color:#f4f4f4;
+}
+
+.pauseMenu button{
+    display:block;
+    width:100%;
+    align-content: center;
+    left:50%;
+    margin:12px 0;
+    padding:12px;
+    border:none;
+    color:rgb(252, 252, 252);
+    border-radius:15px;
+    font-family:'baloo 2';
+    font-size:20px;
+    font-weight:700;
+    background:  rgb(44, 94, 54);
+    cursor: pointer;
+    transition:background 0.3s ease, transform 0.3s ease
+
+}
+
+.pauseMenu button:hover{
+    background:  rgb(28, 59, 34);
 }
