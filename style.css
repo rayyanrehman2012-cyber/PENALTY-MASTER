@@ -442,3 +442,42 @@ body {
     top:85%;
     transform:rotate(180deg);
 }
+
+.game{
+    position:relative;
+    display:block;
+    width:1000px;
+    height:500px;
+    border-radius:15px;
+    background:linear-gradient(
+        to bottom,
+        rgb(4, 57, 114) 0%,
+        rgb(7, 29, 53) 45%,
+        rgb(7, 29, 53)100%);
+
+    margin:auto;
+    perspective:800px;
+    overflow: hidden;
+
+}
+  
+
+.game::before{
+
+    content:"";
+    position:absolute;
+    width:140%;
+    height:170%;
+    left:-20%;
+    top:8%;
+    background:repeating-linear-gradient(to bottom,
+    rgb(35, 159, 51)0px,
+    rgb(35, 159, 51)65px,
+    rgb(32, 104, 42)65px,
+    rgb(32, 104, 42)135px
+    );
+
+    transform: rotateX(50deg);
+    transform-origin:center;
+    z-index:0;
+}
