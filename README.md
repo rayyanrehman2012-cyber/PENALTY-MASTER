@@ -8,3 +8,30 @@ The game opens up on the main menu, which has 2 Buttons: the instrcution button,
 
 ## GAME CONTROLS
 The game is simple, wherever you mouse is when you click, that where the pall will go, so moving the mouse left and right changes the direction, and moving it up and down will shange how high or low (THE POWER) the ball will go. Clicking the mouse take sthe shot.
+
+
+## WHAT WE DID THIS WEEK (TIME CATCH UP FOR THIRDSPACE 10.2 HOURS for me and then  11h for ZAYAN)
+
+- Made and designed the Start screen 
+- Made and designed the Instructions screen 
+- Made and designed the game start screen 
+- Made and designed the background of the game screen;
+- Made and designed the pause menu,
+- Made and designed the score screen
+- Made and designed the navigation for the game:
+    - Startscreen has 2 buttons 
+        - INSTRUCTION  takes you to the instructiion page 
+        - START takes you the he game screen 
+    - instruction screen has 1 button
+        - BACK takes you to the main menu
+    - gamescreen starts with 1 button 
+        - CLICK TO PLAY starts the game
+    - after game starts gamescreen has additional button 
+        -PAUSE opens the pause menu and stops the game 
+    - Pausemenu has 3 buttons
+        - RESUME button resumes the game 
+        - RESTART button restarts the game 
+        - FORFIET button ends the game and opens the score screen 
+    - scorescreen has 2 buttons 
+        - The buttons arnt functional right now 
+
