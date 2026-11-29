@@ -33,5 +33,6 @@ The game is simple, wherever you mouse is when you click, that where the pall wi
         - RESTART button restarts the game 
         - FORFIET button ends the game and opens the score screen 
     - scorescreen has 2 buttons 
-        - The buttons arnt functional right now 
+        - THE PLAY AGAIN button takes you to the start of the game again, so you cna play again 
+        - MAIN MENU BUTTON takes you back to the main menu screen 
 
