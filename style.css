@@ -365,7 +365,7 @@ body {
 .BackButtonInstructionScreen{
     position:absolute;
     top:25px;
-    left:25px;
+    left:30px;
     padding:8px 20px;
     border:none;
     border-radius:18px;
@@ -375,5 +375,70 @@ body {
     font-weight: bold;
     cursor:pointer;
     box-shadow:-5px 5px 0px rgba(0,00,0.3);
+    transition: 0.3s ease;
     
+}
+
+.BackButtonInstructionScreen:hover{
+    background: rgb(23, 116, 65);
+    transform:scale(1.2);
+
+}
+
+.Mouse1,.Mouse2,.Mouse3{
+    transform:scale(0.45);
+    position:absolute;
+    top:50%;
+}
+
+.Mouse3{
+    left:53%;
+}
+
+.Mouse2{
+    left:27%;
+}
+
+.visualarrow{
+    position:absolute;
+    width:7px;
+    height:30px;
+    background: #f4f4f4;
+    border-radius:10px;
+}
+
+.visualarrow::after{
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    border-top:7px solid #f4f4f4;
+    border-right:7px solid #f4f4f4;
+    transform:rotate(-45deg);
+    top:-5px;
+    left:-7px;
+}
+
+.arrowleft {
+    left:14%;
+    top:80%;
+    transform:rotate(-90deg);
+}
+
+.arrowright {
+    left:31%;
+    top:80%;
+    transform:rotate(90deg);
+}
+
+.arrowUp {
+    left: 57%;
+    top:75%;
+    transform:rotate(0deg);
+}
+
+.arrowDown {
+    left: 57%;
+    top:85%;
+    transform:rotate(180deg);
 }
