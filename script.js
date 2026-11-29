@@ -10,7 +10,14 @@ const gamePage = document.querySelector(".gamePage");// this is the game screen
 const instructionsButton = document.querySelector("#instructionsButton");// this is the instrcution button on the main menu screen 
 const BackButtonInstructionScreen = document.querySelector(".BackButtonInstructionScreen");// this is the back bitton on the instruction screen 
 const playButton = document.querySelector("#playButton");// this is the paly button on the main  menu screen 
+const pauseButton = document.querySelector(".pauseButton");// this is the pause button on the game screen 
 
+
+
+// the are other menues or screen in the game, ( they come under diffferent screens which is why there seperates)
+const PauseOverlayScreen = document.querySelector(".PauseOverlayScreen");// this is the pause overly or the screen that shows up when the game s paused(the background)
+const GameStart = document.querySelector(".GameStart");// this is the game starting page, that shows hup before the game starts 
+const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
 
 
 
@@ -31,4 +38,16 @@ playButton.addEventListener("click", function(){// oif the istruction button is 
     MainMenu.style.display = "none";// the hid the main meny screen 
     gamePage.style.display="block"// then show the instructions page 
 
+})
+
+GameStart.addEventListener("click", function(){// if the game start screen is clicked then 
+    GameStart.style.display="none";// hide this
+    pauseButton.style.display="block";// show this 
+
+});
+
+pauseButton.addEventListener("click", function(){//if the game is paused then 
+    pauseMenu.style.display="block";//show this 
+    PauseOverlayScreen.style.display = "block"///show this 
+    pauseButton.style.display="none"// hid this one 
 })

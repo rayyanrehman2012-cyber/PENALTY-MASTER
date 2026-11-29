@@ -494,6 +494,7 @@ body {
 }
 
 .pauseButton{
+    display:none;
     position: absolute;
     top:21px;
     right:21px;
