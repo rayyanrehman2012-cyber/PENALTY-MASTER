@@ -1,2 +1,10 @@
-# PENALTY-MASTER
-This is a game that requires you to shoot a ball into the net. The goal keeper is moving left and right, as you score the speed increases, and then when you is the game is over.
+# WHAT WE ARE MAKING:
+This is a game. Your goal is to score the most amount of penaties as you can. There is a goalie, who is moving left and right continuously. hitting himm means that you missed. Every shot scored caounts for 10 points. Everytime you score the goalie gain additional speed. Your goal is to get the highest score possible 
+
+
+## NAVIGATION:
+The game opens up on the main menu, which has 2 Buttons: the instrcution button, and the Start button. Clicking the instructions button takes you to the instruction screen, where you can learn you controls and the objective of the game. THis screen has a back button, which returns you back to the main menu. Clicking the start button takes you to the gaime screen, which will great you with a pop up, that tells you to click to start. Once you start, the socre taling begins and so does your time played timer. everytime you shoot and socre, you score goes up. If you want to pause the game, there is a pause button on the top, which pauses the game, and opens the menu, letting you resume, restart or quit the game. if you resume, it starts from where you left off, and if you restart, it starts the score and timer from 0. If you quit it opens the score screen, which shows you you score, and lets you play again, or return to the main menu. If you playing the game and you miss the shot, then game over popup comes up, telling you to click to continu, once you click it it takes you to the score screen, where you can chose what you want to do.
+
+
+## GAME CONTROLS
+The game is simple, wherever you mouse is when you click, that where the pall will go, so moving the mouse left and right changes the direction, and moving it up and down will shange how high or low (THE POWER) the ball will go. Clicking the mouse take sthe shot.
