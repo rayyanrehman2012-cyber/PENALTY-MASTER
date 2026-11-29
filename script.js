@@ -3,7 +3,7 @@
 const MainMenu = document.querySelector(".MainMenu");// this is the main menu/start screen in this game 
 const InstructionsPage = document.querySelector(".InstructionsPage");// this is the instruction screen in this game 
 const gamePage = document.querySelector(".gamePage");// this is the game screen
-
+const scoreScreen = document.getElementById("scoreScreen") // this is the score screen, which will show up when the game is over 
 
 
 // these are the different buttons on the game screen 
@@ -49,28 +49,32 @@ playButton.addEventListener("click", function(){// oif the istruction button is 
 GameStart.addEventListener("click", function(){// if the game start screen is clicked then 
     GameStart.style.display="none";// hide this
     pauseButton.style.display="block";// show this 
-
+    scoreScreen.style.display="none";// hide this screen 
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
     pauseMenu.style.display="block";//show this 
-    PauseOverlayScreen.style.display = "block"///show this 
+    PauseOverlayScreen.style.display = "block";///show this 
+    scoreScreen.style.display = "none";// hides this screen  as well 
 })
 
 resumeButton.addEventListener("click", function(){// if the resume button on the page is clicked 
     pauseMenu.style.display="none";// hide this 
     PauseOverlayScreen.style. display= "none"// hides this 
+    scoreScreen.style.display="none"; // hides this as well 
 })
 
 restartButton.addEventListener("click", function(){// if the restart game button is clicked 
     pauseMenu.style.display="none";//hides this 
-    PauseOverlayScreen.style.display-"none"//hides this 
+    PauseOverlayScreen.style.display="none"//hides this 
     gamePage.style.display = "block";// show this 
     GameStart.style.display = "flex";// show this 
     pauseButton.style.display = "none"; // hide this 
+    scoreScreen.style.display="none";// hides this screen as well 
 })
 
 ForfeitButton.addEventListener("clcik", function(){// if the forfeir button is clicked then 
-    
-
+        pauseMenu.style.display="none";// hides this page;
+        PauseOverlayScreen.style.display = "none";// hides this page as well 
+        scoreScreen.style.display="block";// shows this screen to the person  
 })
