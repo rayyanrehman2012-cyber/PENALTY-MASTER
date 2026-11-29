@@ -2,9 +2,11 @@
     display:block;
 }
 
-.InstructionsPage {
+.InstructionsPage ,.gamePage{
     display:none;
 }
+
+
 
 
 body {
@@ -443,9 +445,9 @@ body {
     transform:rotate(180deg);
 }
 
-.game{
+.gamePage{
     position:relative;
-    display:block;
+    display:none;
     width:1000px;
     height:500px;
     border-radius:15px;
@@ -460,9 +462,8 @@ body {
     overflow: hidden;
 
 }
-  
-
-.game::before{
+    
+.gamePage::before{
 
     content:"";
     position:absolute;
