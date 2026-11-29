@@ -11,6 +11,10 @@ const instructionsButton = document.querySelector("#instructionsButton");// this
 const BackButtonInstructionScreen = document.querySelector(".BackButtonInstructionScreen");// this is the back bitton on the instruction screen 
 const playButton = document.querySelector("#playButton");// this is the paly button on the main  menu screen 
 const pauseButton = document.querySelector(".pauseButton");// this is the pause button on the game screen 
+const resumeButton = document.querySelector(".resumeButton");// this is the resume button on the pause menu 
+const restartButton = document.querySelector(".restartButton");// this is the restart button on the pause menu 
+const ForfeitButton = document.querySelector(".ForfeitButton");// this is the forfeir/quit button o the pause menu screen 
+
 
 
 
@@ -18,6 +22,8 @@ const pauseButton = document.querySelector(".pauseButton");// this is the pause 
 const PauseOverlayScreen = document.querySelector(".PauseOverlayScreen");// this is the pause overly or the screen that shows up when the game s paused(the background)
 const GameStart = document.querySelector(".GameStart");// this is the game starting page, that shows hup before the game starts 
 const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
+
+
 
 
 
@@ -49,5 +55,22 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
 pauseButton.addEventListener("click", function(){//if the game is paused then 
     pauseMenu.style.display="block";//show this 
     PauseOverlayScreen.style.display = "block"///show this 
-    pauseButton.style.display="none"// hid this one 
+})
+
+resumeButton.addEventListener("click", function(){// if the resume button on the page is clicked 
+    pauseMenu.style.display="none";// hide this 
+    PauseOverlayScreen.style. display= "none"// hides this 
+})
+
+restartButton.addEventListener("click", function(){// if the restart game button is clicked 
+    pauseMenu.style.display="none";//hides this 
+    PauseOverlayScreen.style.display-"none"//hides this 
+    gamePage.style.display = "block";// show this 
+    GameStart.style.display = "flex";// show this 
+    pauseButton.style.display = "none"; // hide this 
+})
+
+ForfeitButton.addEventListener("clcik", function(){// if the forfeir button is clicked then 
+    
+
 })
