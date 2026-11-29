@@ -94,3 +94,9 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     pauseButton.style.display="none"; // show
 
 })
+
+mainMenuButton.addEventListener("click", function(){// if the main menu button is clicked then 
+    scoreScreen.style.display="none";// hide this page;
+    gamePage.style.display="none";// hide this page;
+    MainMenu.style.display="block";// show this page 
+})
