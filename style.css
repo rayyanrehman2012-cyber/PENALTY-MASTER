@@ -1,9 +1,9 @@
 .MainMenu {
-    display:none;
+    display:block;
 }
 
 .InstructionsPage {
-    display:block;
+    display:none;
 }
 
 
