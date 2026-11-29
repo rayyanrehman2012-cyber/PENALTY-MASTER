@@ -9,8 +9,6 @@ const scoreScreen = document.getElementById("scoreScreen") // this is the score 
 
 
 
-
-
 // these are the different buttons on the game screen 
 const instructionsButton = document.querySelector("#instructionsButton");// this is the instrcution button on the main menu screen 
 const BackButtonInstructionScreen = document.querySelector(".BackButtonInstructionScreen");// this is the back bitton on the instruction screen 
@@ -19,6 +17,9 @@ const pauseButton = document.querySelector(".pauseButton");// this is the pause 
 const resumeButton = document.querySelector(".resumeButton");// this is the resume button on the pause menu 
 const restartButton = document.querySelector(".restartButton");// this is the restart button on the pause menu 
 const ForfeitButton = document.querySelector(".ForfeitButton");// this is the forfeir/quit button o the pause menu screen 
+const PlayAnotherButton = document.querySelector("#PlayAnotherButton");// this is the paly again button on the score screen 
+const mainMenuButton = document.querySelector("#mainMenuButton");// this is tjhe main meny button on the score screen 
+
 
 
 
@@ -83,4 +84,13 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         PauseOverlayScreen.style.display = "none";// hides this page as well 
         gamePage.style.display="none";// hides this as well
         scoreScreen.style.display="block";// shows this screen to the person  
+})
+
+PlayAnotherButton.addEventListener("click", function(){// if the play again button on the score scrreen is cliciedk then 
+    scoreScreen.style.display="none";// hide this page;
+    gamePage.style.display="block";// hide this page;
+    GameStart.style.display="flex";// hide 
+    pauseMenu.style.display="none";// hide 
+    pauseButton.style.display="none"; // show
+
 })
