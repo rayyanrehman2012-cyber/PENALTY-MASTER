@@ -6,6 +6,11 @@ const gamePage = document.querySelector(".gamePage");// this is the game screen
 const scoreScreen = document.getElementById("scoreScreen") // this is the score screen, which will show up when the game is over 
 
 
+
+
+
+
+
 // these are the different buttons on the game screen 
 const instructionsButton = document.querySelector("#instructionsButton");// this is the instrcution button on the main menu screen 
 const BackButtonInstructionScreen = document.querySelector(".BackButtonInstructionScreen");// this is the back bitton on the instruction screen 
@@ -73,8 +78,9 @@ restartButton.addEventListener("click", function(){// if the restart game button
     scoreScreen.style.display="none";// hides this screen as well 
 })
 
-ForfeitButton.addEventListener("clcik", function(){// if the forfeir button is clicked then 
+ForfeitButton.addEventListener("click", function(){// if the forfeir button is clicked then 
         pauseMenu.style.display="none";// hides this page;
         PauseOverlayScreen.style.display = "none";// hides this page as well 
+        gamePage.style.display="none";// hides this as well
         scoreScreen.style.display="block";// shows this screen to the person  
 })

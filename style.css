@@ -583,3 +583,48 @@ body {
     z-index: 15;
     border-radius:15px;
 }
+
+.ScoreScreen{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgb(7, 29, 53);
+    z-index: 30;
+    border-radius:20px;
+    justify-content: center;
+    align-items: center;
+    border:radius 30px;
+}
+
+.box {
+    position:absolute;
+    top: 50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    width:750px;
+    padding:35px;
+    background: rgb(44, 94, 54);
+    border-radius:15px;
+    text-align: center;
+    font-family: "baloo 2";
+    box-shadow: -8px 8px 0px rgba(0,0,0.15);
+}
+
+.box button{
+    display: block;
+    width:100%;
+    margin:12px 0;
+    padding:12px;
+    border:none;
+    border-radius:15px;
+    color: #f4f4f4;
+    font-family: "baloo 2";
+    font-size: 30px;
+    font-weight:700;
+    background:rgb(102, 160, 114);
+    cursor: pointer;
+    transition:background 0.3s ease, transform 0.3 ease;
+}
