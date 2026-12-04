@@ -104,9 +104,10 @@ mainMenuButton.addEventListener("click", function(){// if the main menu button i
 
 let buttonClickSound = new Audio("AUDIOS/Click.mp3")// hold the sound file 
 function playButtonClickedAudio() {
-    buttonClickSound.currentTime= 0;// the time to play at 
+    buttonClickSound.currentTime= 0;// the time to play at
     buttonClickSound.play();// play the sound 
-    buttonClickSound.volume(1);// the volume of the sound 
+    buttonClickSound.volume(0.5);// the volume of the sound 
+    
 }
 
 document.querySelectorAll("button").forEach(function(button){ // find all the button and run this loop for each of them 
