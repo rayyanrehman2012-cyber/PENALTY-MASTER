@@ -359,7 +359,9 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     gameStarted = true;// the game has started 
     goalieMovement = setInterval(MoveTheGoalie, 20);// starts the goalie movement 
     StartGameTimeCOuntion(); // this will start the game time counting 
-    gotlieSave = false;
+    gotlieSave = false;  // the goal hassent been saved yets 
+    score = 0;// resets the score
+
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
@@ -385,8 +387,15 @@ restartButton.addEventListener("click", function(){// if the restart game button
     GameStart.style.display = "flex";// show this 
     pauseButton.style.display = "none"; // hide this 
     scoreScreen.style.display="none";// hides this screen as well 
+    clearInterval(goalieMovement);// stops the goalie movement
+    ResetGameTimer();// resets the timer to zero
     gameStarted = false;// the game hassent started 
     gotlieSave = false;
+    score = 0;// resets the score
+    scoreDisplay.textContent = "SCORE: " + score;// updates the score display
+    goaliePosition = 500;// resets the goalie's position
+    goalieDirection = 1;// resets the goalie's direction
+    goalie.style.left = goaliePosition + "px";// moves the goalie back to the starting position
     ball.style.left = "500px";// reset the ball's horizontal position
     ball.style.top = "435px";// reset the ball's vertical position
 })
