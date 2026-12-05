@@ -63,11 +63,23 @@ function StartGameTimeCOuntion(){ // this is te function that will trac te ime w
     },1000) 
 }
 
-function StopGameTimer(){
+function StopGameTimer(){// this function stops the live time when you puse  the game
     clearInterval(gameTIMER);// clears the timere 
     finalTime.textContent = gameTimeDisplay.textContent.replace("TIME: ", "");// replace the time on the score screen whit te time u have 
 
 }
+
+function ResetGameTimer(){
+
+    clearInterval(gameTIMER);// this stops the time 
+
+    gametimer = 0;// resets the value to zero 
+
+    gameTimeDisplay.textContent = "TIME: 00:00";// this is what the timer will show 
+
+}
+
+
 
 
 
@@ -321,6 +333,7 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         gamePage.style.display="none";// hides this as well
         scoreScreen.style.display="block";// shows this screen to the person  
         StopGameTimer();// thiss will stop the timer and show the time on the score screen 
+        ResetGameTimer();// this wil reset the timer 
 })
 
 PlayAnotherButton.addEventListener("click", function(){// if the play again button on the score scrreen is cliciedk then 
