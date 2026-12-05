@@ -357,6 +357,8 @@ restartButton.addEventListener("click", function(){// if the restart game button
     scoreScreen.style.display="none";// hides this screen as well 
     gameStarted = false;// the game hassent started 
     gotlieSave = false;
+    ball.style.left = "500px";// reset the ball's horizontal position
+    ball.style.top = "435px";// reset the ball's vertical position
 })
 
 ForfeitButton.addEventListener("click", function(){// if the forfeir button is clicked then 

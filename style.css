@@ -723,7 +723,7 @@ body {
     left:53%;
     top:-3%;
     transform:translateX(-50%);
-    background-color:rgba(87, 3, 3, 0.281);
+    background-color:rgba(179, 0, 0, 0.281);
     z-index: 3;
 }
 
@@ -815,4 +815,15 @@ body {
     position:absolute;
     opacity:0.4;
     transform:translate(-50%,-50%);
+}
+
+.ScoreHitbox{
+    position:absolute;
+    width:73%;
+    height:50%;
+    top:28%;
+    left:50%;
+    transform:translateX(-50%);
+    background-color:rgba(0, 255, 98, 0.219);
+    z-index:3;
 }
