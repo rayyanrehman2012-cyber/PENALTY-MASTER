@@ -631,9 +631,34 @@ body {
 
 .Gamenet {
     transform:  translateX(-50%) scale(0.8);
+    transform-origin:center;
     display: flex;
     position: absolute;
     top: -22%;
     left: 50%;
+}
 
+
+.FieldMarkings{
+    position:absolute;
+    width:140%;
+    height:170%;
+    left:-20%;
+    top:8%;
+    transform:perspective(800px) rotateX(50deg);
+    transform-origin:center;
+    z-index:1;
+    pointer-events:none;
+}
+
+
+.PenaltyArea{
+    position:absolute;
+    width:1300px;
+    height:600px;
+    border:9px solid white;
+    bottom:35%;
+    left:50%;
+    transform:translateX(-50%);
+    box-sizing:border-box;
 }
