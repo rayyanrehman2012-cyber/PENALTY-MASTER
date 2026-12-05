@@ -117,7 +117,16 @@ function CheckGoalieSave(){
 
     if (ballPosition.left<goaliePosition.right && ballPosition.right >goaliePosition.left && ballPosition.top< goaliePosition.bottom && ballPosition.bottom> goaliePosition.top){ // id he ball and goalie are tuchhing in any ways then 
 
+        const catchX = goaliePosition.left+goaliePosition.width/2; //  half of the golkeeps are in terms of width 
+        const catchY = goaliePosition.top+goaliePosition.height/2; //  half of the golkeepers area in terms of hight
+
         gotlieSave = true; // then the goallie has aved the ball 
+
+        const gamePosition = gamePage.getBoundingClientRect(); // hold the value of the game screen pstions 
+
+        clearInterval(goalieMovement);// this stops the goaly from moving again 
+        ball.style.left= (catchX  - gamePosition.left) + "px" //  change the value so that it moves 
+        ball.style.top = (catchY  - gamePosition.top - 20) + "px" // chang ehte value of the top position as well 
     }
 }
 
@@ -248,8 +257,7 @@ const PlayerImage = document.querySelector(".PlayerImage");// this si the player
 gamePage.addEventListener("click", function(event){// if the game screen is clicked
     
     
-    
-    if (gameStarted === false || event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
+    if (gameStarted === false || gotlieSave===true|| event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
         return; // dont do anything 
     }
 
@@ -321,6 +329,7 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     gameStarted = true;// the game has started 
     goalieMovement = setInterval(MoveTheGoalie, 20);// starts the goalie movement 
     StartGameTimeCOuntion(); // this will start the game time counting 
+    gotlieSave = false;
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
@@ -347,6 +356,7 @@ restartButton.addEventListener("click", function(){// if the restart game button
     pauseButton.style.display = "none"; // hide this 
     scoreScreen.style.display="none";// hides this screen as well 
     gameStarted = false;// the game hassent started 
+    gotlieSave = false;
 })
 
 ForfeitButton.addEventListener("click", function(){// if the forfeir button is clicked then 
@@ -356,6 +366,7 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         scoreScreen.style.display="block";// shows this screen to the person  
         StopGameTimer();// thiss will stop the timer and show the time on the score screen 
         ResetGameTimer();// this wil reset the timer 
+        gotlieSave = false;
 })
 
 PlayAnotherButton.addEventListener("click", function(){// if the play again button on the score scrreen is cliciedk then 
