@@ -686,21 +686,13 @@ body {
 
 .ball{
     position:absolute;
-    width:60px;
-    height:65px;
+    width:35px;
+    height:40px;
     left:50%;
     top:75%;
     transform:translateX(-50%);
 }
 
-.ball{
-    position:absolute;
-    width:60px;
-    height:65px;
-    left:50%;
-    top:75%;
-    transform:translateX(-50%);
-}
 
 .goalie{
     position:absolute;
@@ -717,4 +709,16 @@ body {
 
 .goalie {
     z-index: 4;
+}
+
+.PlayerG{
+    position:absolute;
+    bottom:2%;
+    left:30%;
+    z-index: 4;
+}
+
+.PlayerImage {
+    width: 200px;
+    height: auto;
 }
