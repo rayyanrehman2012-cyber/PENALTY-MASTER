@@ -61,8 +61,13 @@ function createTrajectory(event){// this is the function that will make the ball
     const distanceX = mouseX - startingXCordinate;// this gets the x distance value
     const distanceY = mouseY - startingYCordinate;// this get the y distance value S
     
-    
-    
+    for(let i = 0; i<=23; i++){// this will create 23 dots for the trajectory
+        const position = i / 23;// tis will ge the position the dot 
+        const x = startingXCordinate - gamePosition.left+ distanceX * position;// this will get the x cordinat
+        const y = startingYCordinate - gamePosition.top + distanceY* position - 100* 4 *position *(1-position);// this will get the y cordinate and the curve of the indicator
+
+        
+    }; 
 }
 
 gamePage.addEventListener("mousemove",function(event){// iff the mouse moves  
