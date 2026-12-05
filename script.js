@@ -39,6 +39,27 @@ let gameStarted = false;// tracks weather or not the game has started or now
 
 
 
+/// THIS IS FOR MOVING THE GOALIE 
+let golaieMovement;
+const goalie = document.querySelector(".goalie")// this is the goalie on the game screen 
+let goalieSpeed = 2;// this is the speed of the goalie, which is will move at
+let goalieDirection = 1;// this is the direction of the goalie, which will change when he  reaches the end of the neeet
+ 
+function MoveTheGoalie(){
+    let currentPosition = goalie.offsetLeft;// this gets the current osition of the goalie 
+    currentPosition += goalieSpeed * goalieDirection;
+    goalie.style.left = currentPosition + "px";
+
+    
+}
+
+
+/// THIS IS FOR THE HIGH SCORE ON THE GAME SCREEN AND SCORE SCREEN
+let HighScore = localStorage.getItem("High-Score")|| 0;// this iwll get the high score from the local storage, or it willshow zero
+const highScoreD = document.querySelector(".High-Score")// this is the high score display on the game screen
+highScoreD.textContent = "HIGH SCORE: " + HighScore;// this will shwo the high score on the game screen 
+
+
 
 
 
@@ -163,18 +184,21 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     pauseButton.style.display="block";// show this 
     scoreScreen.style.display="none";// hide this screen 
     gameStarted = true;// the game has started 
+    golaieMovement = setInterval(MoveTheGoalie, 20);// starts the goalie movement 
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
     pauseMenu.style.display="block";//show this 
     PauseOverlayScreen.style.display = "block";///show this 
     scoreScreen.style.display = "none";// hides this screen  as well 
+    clearInterval(golaieMovement);// stops the goalie movements 
 })
 
 resumeButton.addEventListener("click", function(){// if the resume button on the page is clicked 
     pauseMenu.style.display="none";// hide this 
     PauseOverlayScreen.style. display= "none"// hides this 
     scoreScreen.style.display="none"; // hides this as well 
+    golaieMovement = setInterval(MoveTheGoalie,20);// starts the goali movement 
 })
 
 restartButton.addEventListener("click", function(){// if the restart game button is clicked 
