@@ -691,5 +691,30 @@ body {
     left:50%;
     top:75%;
     transform:translateX(-50%);
+}
 
+.ball{
+    position:absolute;
+    width:60px;
+    height:65px;
+    left:50%;
+    top:75%;
+    transform:translateX(-50%);
+}
+
+.goalie{
+    position:absolute;
+    width:200px;
+    height:auto;
+    bottom:10%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.Gamenet {
+    z-index: 3;
+}
+
+.goalie {
+    z-index: 4;
 }
