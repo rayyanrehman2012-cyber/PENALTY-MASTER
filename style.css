@@ -703,14 +703,28 @@ body {
     bottom:10%;
     left: 500px;
     transform: translateX(-50%);
+    
 }
 
 .Gamenet {
     z-index: 3;
 }
 
-.goalie {
-    z-index: 4;
+.goalie img {
+    width:100%;
+    height:auto;
+    z-index: 5;
+}
+
+.goalieHitbox{
+    position:absolute;
+    width:80%;
+    height:85%;
+    left:53%;
+    top:-3%;
+    transform:translateX(-50%);
+    background-color:rgba(87, 3, 3, 0.281);
+    z-index: 3;
 }
 
 .PlayerG{
