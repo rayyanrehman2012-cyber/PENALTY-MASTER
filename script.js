@@ -32,6 +32,10 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 
 
 
+// this is for the score function 
+let score = 0;// this hold the value of the score 
+const scoreDisplay = document.querySelector(".score");// ths hold the value of the score 
+
 
 
 
@@ -104,6 +108,9 @@ function MoveTheGoalie(){
     goalie.style.left = goaliePosition + "px";
   
 }
+
+
+
 
 
 
@@ -224,26 +231,30 @@ function MoveTheBall(event){// this is the function that will move the pall
         ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
 
 
-        if (position > 1){ // if the position is greater than one 
+        if (position >= 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
                      
             CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
             if (gotlieSave === false){ // if the galie didnt save the ball then 
-            setTimeout(function(){ /// another timer function 
+                 
+                if(GOALCHECK() === true){ // if a goal was scored then 
+                   score = score + 10 ;// add posint 
 
-                ball.style.left = "500px"; // then move the pall back to te oiginal position 
-                ball.style.top = "435px"; // move the ball to the original position 
+                   scoreDisplay.textContent = "SCORE: " + score;// update the score display
+                }
+
+                setTimeout(function(){ /// another timer function 
+
+                    ball.style.left = "500px"; // then move the pall back to te oiginal position 
+                    ball.style.top = "435px"; // move the ball to the original position 
         
-            },500) // fait half a second 
-            }
+                },500) // fait half a second 
+            }   
         }
 
     },20)
-
-
-
-    
+ 
 }
 
 
@@ -296,6 +307,25 @@ document.querySelectorAll("button").forEach(function(button){ // find all the bu
     })
 })
 
+
+
+
+
+
+
+// THIS IS FOR THE SCORING COLITION FUNCTION 
+function GOALCHECK(){
+    const ballPosition = ball.getBoundingClientRect();// gets the balls postions
+    const ScorePosition = document.querySelector(".ScoreHitbox").getBoundingClientRect();//gets the positions for the score hit box
+
+    if (ballPosition.left < ScorePosition.right && ballPosition.right > ScorePosition.left && ballPosition.top < ScorePosition.bottom && ballPosition.bottom > ScorePosition.top){ // if the oal is withing the hit box then 
+
+        return true;// the ball is inside the scoring area
+    }
+    
+    return false;// the ball is outside the scoring area
+
+}
 
 
 
