@@ -31,6 +31,26 @@ const GameStart = document.querySelector(".GameStart");// this is the game start
 const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
 
 
+// these are for the game function like timeres, playing score etc.
+let gameStarted = false;// tracks weather or not the game has started or now 
+
+//This is for the games animation of the player kicking 
+const PlayerImage = document.querySelector(".PlayerImage");// this si the player image on the game screen 
+
+
+
+
+
+
+// // this the click cuntion that will make the animate/ gimmic work 
+gamePage.addEventListener("click", function(){// if the game screen is clicked
+    if (gameStarted===false||event.target.closest(".pauseButton")){// if the pause button is clicked then do nothing{
+        return;    
+    }
+
+    PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
+
+})
 
 
 
@@ -58,6 +78,7 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     GameStart.style.display="none";// hide this
     pauseButton.style.display="block";// show this 
     scoreScreen.style.display="none";// hide this screen 
+    gameStarted = true;// the game has started 
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
@@ -79,6 +100,7 @@ restartButton.addEventListener("click", function(){// if the restart game button
     GameStart.style.display = "flex";// show this 
     pauseButton.style.display = "none"; // hide this 
     scoreScreen.style.display="none";// hides this screen as well 
+    gameStarted = false;// the game hassent started 
 })
 
 ForfeitButton.addEventListener("click", function(){// if the forfeir button is clicked then 
@@ -94,6 +116,7 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     GameStart.style.display="flex";// hide 
     pauseMenu.style.display="none";// hide 
     pauseButton.style.display="none"; // show
+    gameStarted = false;// the game hassent started yet 
 })
 
 mainMenuButton.addEventListener("click", function(){// if the main menu button is clicked then 
