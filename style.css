@@ -736,4 +736,5 @@ body {
 .Crowd img {
     width:33.33%;
     height:auto;
+    filter:brightness(55%);
 }
