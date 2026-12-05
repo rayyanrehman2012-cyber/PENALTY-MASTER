@@ -45,9 +45,38 @@ let gameStarted = false;// tracks weather or not the game has started or now
 const Trajectory =document.querySelector(".Trajectory")// this is the trajectory holder 
 const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 
-function createTrajectory(){// this is the function that will make the ball trajectory in the game 
+function createTrajectory(event){// this is the function that will make the ball trajectory in the game 
+    Trajectory.innerHTML = "";// this will clear the previous dots 
 
+    const ballposition = ball.getBoundingClientRect();// this gets the possition of the ball 
+
+    const startingXCordinate = ballposition.left + ballposition.width / 2;// this will have the starting x cordinate of the ball 
+    const startingYCordinate = ballposition.top + ballposition.height / 2;// this will get the y position of the ball 
+
+    const gamePosition = gamePage.getBoundingClientRect();// this will get the position of the game screen 
+
+    const mouseX = event.clientX - gamePosition.left; // this will get the x position of the mouse 
+    const mouseY = event.clientY - gamePosition.top;// this will get the y bosition of the mouse 
+
+    const distanceX = mouseX - startingXCordinate;// this gets the x distance value
+    const distanceY = mouseY - startingYCordinate;// this get the y distance value S
+    
+    
+    
 }
+
+gamePage.addEventListener("mousemove",function(event){// iff the mouse moves  
+    
+    if (gameStarted ===false){// and the game hassent started 
+        return; // dont do anything 
+    }
+    
+    // 
+    else{ // if it has started then 
+        createTrajectory(event)// run the funtion 
+    }
+})
+
 
 
 
