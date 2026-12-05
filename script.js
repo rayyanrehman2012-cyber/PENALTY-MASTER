@@ -112,12 +112,10 @@ let gotlieSave = false;// this checks if the pall hit the golie
 
 function CheckGoalieSave(){
     const ballPosition = ball.getBoundingClientRect();// gets the ball's position
-    const goaliePosition = goalie.getBoundingClientRect();// gets the gollies positions 
-    let jumpHeight = 60;// this is the extra hight that we ar going to give the goalie 
-    const golaieTop = goaliePosition.top - jumpHeight// this adds the high to the colies tople, and hold itd    
+    const goaliePosition = document.querySelector(".goalieHitbox").getBoundingClientRect();// gets the blocking rage positions 
 
 
-    if (ballPosition.left<goaliePosition.right && ballPosition.right >goaliePosition.left && ballPosition.top< goaliePosition.bottom && ballPosition.bottom> golaieTop){ // id he ball and goalie are tuchhing in any ways then 
+    if (ballPosition.left<goaliePosition.right && ballPosition.right >goaliePosition.left && ballPosition.top< goaliePosition.bottom && ballPosition.bottom> goaliePosition.top){ // id he ball and goalie are tuchhing in any ways then 
 
         gotlieSave = true; // then the goallie has aved the ball 
     }
@@ -216,17 +214,20 @@ function MoveTheBall(event){// this is the function that will move the pall
         ball.style.left = x + "px"; // this changes the left position of the ball in the css 
         ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
 
-         CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
-        if (position > 1|| gotlieSave === true){ // if the position is greater than one 
+        if (position > 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
+                     
+            CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
+            if (gotlieSave === false){ // if the galie didnt save the ball then 
             setTimeout(function(){ /// another timer function 
 
                 ball.style.left = "500px"; // then move the pall back to te oiginal position 
                 ball.style.top = "435px"; // move the ball to the original position 
         
             },500) // fait half a second 
+            }
         }
 
     },20)
