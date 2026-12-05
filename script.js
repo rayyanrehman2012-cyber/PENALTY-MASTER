@@ -149,6 +149,13 @@ function MoveTheBall(event){// this is the function that will move the pall
 
         if (position > 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
+
+            setTimeout(function(){ /// another timer function 
+
+                ball.style.left = "500px"; // then move the pall back to te oiginal position 
+                ball.style.top = "435px"; // move the ball to the original position 
+        
+            },500) // fait half a second 
         }
 
     },20)
@@ -173,8 +180,10 @@ gamePage.addEventListener("click", function(event){// if the game screen is clic
 
     else { // otherwise change the image 
 
-        MoveTheBall(event);
+        MoveTheBall(event); //  runn the mving pall function 
         
+        Trajectory.innerHTML = "";// this will clear the trajectory after the ball is clicked 
+
         PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
         
         setTimeout(function(){// this tracks the time and changes the image back after the click
