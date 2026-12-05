@@ -91,7 +91,7 @@ let goalieMovement;
 const goalie = document.querySelector(".goalie")// this is the goalie on the game screen 
 let goalieSpeed = 2;// this is the speed of the goalie, which is will move at
 let goalieDirection = 1;// this is the direction of the goalie, which will change when he  reaches the end of the neeet
-let goaliePosition = 500; 
+let goaliePosition = 500; // this is the golies position (starting one)
 
 function MoveTheGoalie(){
     
@@ -105,6 +105,23 @@ function MoveTheGoalie(){
   
 }
 
+
+
+///THIS IS FOR THE COLIE AND BALL COLITION MECHANICS 
+let gotlieSave = false;// this checks if the pall hit the golie 
+
+function CheckGoalieSave(){
+    const ballPosition = ball.getBoundingClientRect();// gets the ball's position
+    const goaliePosition = goalie.getBoundingClientRect();// gets the gollies positions 
+    let jumpHeight = 60;// this is the extra hight that we ar going to give the goalie 
+    const golaieTop = goaliePosition.top - jumpHeight// this adds the high to the colies tople, and hold itd    
+
+
+    if (ballPosition.left<goaliePosition.right && ballPosition.right >goaliePosition.left && ballPosition.top< goaliePosition.bottom && ballPosition.bottom> golaieTop){ // id he ball and goalie are tuchhing in any ways then 
+
+        gotlieSave = true; // then the goallie has aved the ball 
+    }
+}
 
 
 
@@ -190,6 +207,8 @@ function MoveTheBall(event){// this is the function that will move the pall
 
     let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
         position += 0.045
+
+        CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
         let x = startingX + distanceX * position;
         let y = startingY + distanceY * position - 100 * 4 * position * (1 - position);
