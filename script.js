@@ -44,11 +44,17 @@ const PlayerImage = document.querySelector(".PlayerImage");// this si the player
 
 // // this the click cuntion that will make the animate/ gimmic work 
 gamePage.addEventListener("click", function(){// if the game screen is clicked
-    if (gameStarted===false||event.target.closest(".pauseButton")){// if the pause button is clicked then do nothing{
-        return;    
+    if (gameStarted === false || event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
+        return; // dont do anything 
     }
 
-    PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
+    else { // otherwise change the image 
+        PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
+        
+        setTimeout(function(){// 
+            PlayerImage.src = "IMAGES/gamePlayerStanding.png";// change the image to the standing player image
+        }, 500)//  helf seondd chang ethe image back 
+    }
 
 })
 
