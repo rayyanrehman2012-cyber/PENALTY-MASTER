@@ -40,7 +40,7 @@ const ball = document.querySelector(".ball")// this is the soccer ball in the ga
 let gameStarted = false;// tracks weather or not the game has started or now 
 let gametimer = 0;//  thiss is the variable that will hold the time 
 let gameTIMER; // this will control the times 
-const gameTimeDisplay = document.queryselector(".gameTime");// this holds the in game time mer 
+const gameTimeDisplay = document.querySelector(".gameTime");// this holds the in game time mer 
 const finalTime = document.querySelector("#finalTime");// this hold the final time played and will chow it to yo on the score screen 
 
 function StartGameTimeCOuntion(){ // this is te function that will trac te ime whe whe play the game 
@@ -55,16 +55,19 @@ function StartGameTimeCOuntion(){ // this is te function that will trac te ime w
         }
 
         if (seconds<10){ //  if the econd are less than ten then and add the jero as a place holder 
-            minutes = "0" + seconds;
+            seconds = "0" + seconds;
         }
 
         gameTimeDisplay.textContent = "TIME "  +  minutes + ":" + seconds; // this is what it will dsplay on the clocl in the gamepage 
 
-
-
     },1000) 
 }
 
+function StopGameTimer(){
+    clearInterval(gameTIMER);// clears the timere 
+    finalTime.textContent = gameTimeDisplay.textContent.replace("TIME: ", "");// replace the time on the score screen whit te time u have 
+
+}
 
 
 
@@ -283,6 +286,7 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     scoreScreen.style.display="none";// hide this screen 
     gameStarted = true;// the game has started 
     goalieMovement = setInterval(MoveTheGoalie, 20);// starts the goalie movement 
+    StartGameTimeCOuntion(); // this will start the game time counting 
 });
 
 pauseButton.addEventListener("click", function(){//if the game is paused then 
@@ -290,6 +294,7 @@ pauseButton.addEventListener("click", function(){//if the game is paused then
     PauseOverlayScreen.style.display = "block";///show this 
     scoreScreen.style.display = "none";// hides this screen  as well 
     clearInterval(goalieMovement);// stops the goalie movements 
+    clearInterval(gameTIMER);// this will pause the time keeping of the came 
 })
 
 resumeButton.addEventListener("click", function(){// if the resume button on the page is clicked 
@@ -297,6 +302,7 @@ resumeButton.addEventListener("click", function(){// if the resume button on the
     PauseOverlayScreen.style. display= "none"// hides this 
     scoreScreen.style.display="none"; // hides this as well 
     goalieMovement = setInterval(MoveTheGoalie,20);// starts the goali movement 
+    StartGameTimeCOuntion(); // this will resume the timer 
 })
 
 restartButton.addEventListener("click", function(){// if the restart game button is clicked 
@@ -314,6 +320,7 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         PauseOverlayScreen.style.display = "none";// hides this page as well 
         gamePage.style.display="none";// hides this as well
         scoreScreen.style.display="block";// shows this screen to the person  
+        StopGameTimer();// thiss will stop the timer and show the time on the score screen 
 })
 
 PlayAnotherButton.addEventListener("click", function(){// if the play again button on the score scrreen is cliciedk then 
