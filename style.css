@@ -753,17 +753,30 @@ body {
     filter:brightness(55%);
 }
 
-.score {
-    width:10%;
+.score, .High-Score {
+    width:auto;
+    padding-left: 7px;
+    padding-right: 7px;
     height: 5%;
     position:absolute;
     text-align: center;
     font-family: "Baloo 2", sans-serif;
     top:34.7%;
     left:10%;
-    background: #000125;
+    
     border-radius: 10px;
     z-index: 5;
+}
+
+.score{
+    left:10%;
+    background: #000125;
+}
+
+.High-Score{
+    left:80%;
+    background: #3f46fd;
+
 }
 
 .Trajectory{

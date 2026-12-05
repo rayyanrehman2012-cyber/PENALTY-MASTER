@@ -34,6 +34,7 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 
 
 // these are for the game function like timeres, playing score etc.
+const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 let gameStarted = false;// tracks weather or not the game has started or now 
 
 
@@ -41,9 +42,8 @@ let gameStarted = false;// tracks weather or not the game has started or now
 
 
 
-//THIS IS FOR THE BALL TRAJECTORY INDICATOR // AND OTHER GAME MECHANICS
+//THIS IS FOR THE BALL TRAJECTORY INDICATOR 
 const Trajectory =document.querySelector(".Trajectory")// this is the trajectory holder 
-const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 
 function createTrajectory(event){// this is the function that will make the ball trajectory in the game 
     Trajectory.innerHTML = "";// this will clear the previous dots 
