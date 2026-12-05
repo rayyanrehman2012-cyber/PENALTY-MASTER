@@ -51,8 +51,8 @@ function createTrajectory(event){// this is the function that will make the ball
     const ballposition = ball.getBoundingClientRect();// this gets the possition of the ball 
     const gamePosition = gamePage.getBoundingClientRect();// this will get the position of the game screen 
 
-    const startingXCordinate = ballposition.left + ballposition.width / 2 - gamePosition.left;// this will have the starting x cordinate of the ball 
-    const startingYCordinate = ballposition.top + ballposition.height / 2 - gamePosition.top;// this will get the y position of the ball 
+    const startingXCordinate = 500;// this will have the starting x cordinate of the ball 
+    const startingYCordinate = 445// this will get the y position of the ball 
 
     const mouseX = event.clientX - gamePosition.left; // this will get the x position of the mouse 
     const mouseY = event.clientY - gamePosition.top;// this will get the y bosition of the mouse 
