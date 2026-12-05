@@ -33,9 +33,6 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 
 
 
-
-
-
 // these are for the game function like timeres, playing score etc.
 let gameStarted = false;// tracks weather or not the game has started or now 
 
@@ -44,16 +41,19 @@ let gameStarted = false;// tracks weather or not the game has started or now
 
 
 
+//THIS IS FOR THE BALL TRAJECTORY INDICATOR // AND OTHER GAME MECHANICS
+const Trajectory =document.querySelector(".Trajectory")// this is the trajectory holder 
+const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 
-//This is for the games animation of the player kicking 
+function createTrajectory(){// this is the function that will make the ball trajectory in the game 
+
+}
+
+
+
+//THIS IS FOR THE ANIMATION OF THE PLAYER KICKING WHEN YOU SHOOT
 const PlayerImage = document.querySelector(".PlayerImage");// this si the player image on the game screen 
 
-
-
-
-
-
-// // this the click cuntion that will make the animate/ gimmic work 
 gamePage.addEventListener("click", function(){// if the game screen is clicked
     if (gameStarted === false || event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
         return; // dont do anything 
@@ -71,6 +71,20 @@ gamePage.addEventListener("click", function(){// if the game screen is clicked
 
 
 
+
+//THIS IS FOR THE BUTTON CLICK SOUND EFFECTS 
+let buttonClickSound = new Audio("AUDIOS/Click.mp3")// hold the sound file 
+function playButtonClickedAudio() {// this is the function that creates the sounds 
+    buttonClickSound.currentTime= 0;// the time to play at
+    buttonClickSound.play();// play the sound 
+    buttonClickSound.volume = 0.2;// the volume of the sound 
+}
+
+document.querySelectorAll("button").forEach(function(button){ // find all the button and run this loop for each of them 
+    button.addEventListener("click", function(){ // if any button is clicked 
+        playButtonClickedAudio(); // use this function 
+    })
+})
 
 
 
@@ -149,17 +163,5 @@ mainMenuButton.addEventListener("click", function(){// if the main menu button i
     MainMenu.style.display="block";// show this page 
 })
 
-let buttonClickSound = new Audio("AUDIOS/Click.mp3")// hold the sound file 
-function playButtonClickedAudio() {
-    buttonClickSound.currentTime= 0;// the time to play at
-    buttonClickSound.play();// play the sound 
-    buttonClickSound.volume = 0.2;// the volume of the sound 
-}
-
-document.querySelectorAll("button").forEach(function(button){ // find all the button and run this loop for each of them 
-    button.addEventListener("click", function(){ // if any button is clicked 
-        playButtonClickedAudio(); // use this function 
-    })
-})
 
 
