@@ -508,7 +508,8 @@ body {
     font-size: 28px;
     font-weight: 900;
     cursor: pointer;
-    transition:background 0.3s ease, transform 0.3s ease;
+    transition:background 0.5s ease, transform 0.5s ease;
+    z-index: 5;
 }
 
 .pauseButton:hover{
@@ -751,3 +752,15 @@ body {
     filter:brightness(55%);
 }
 
+.score {
+    width:10%;
+    height: 5%;
+    position:absolute;
+    text-align: center;
+    font-family: "Baloo 2", sans-serif;
+    top:34.7%;
+    left:10%;
+    background: #000125;
+    border-radius: 10px;
+    z-index: 5;
+}
