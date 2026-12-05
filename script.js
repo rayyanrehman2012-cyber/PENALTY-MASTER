@@ -72,7 +72,7 @@ highScoreD.textContent = "HIGH SCORE: " + HighScore;// this will shwo the high s
 
 
 
-//THIS IS FOR THE BALL TRAJECTORY INDICATOR 
+//THIS IS FOR THE BALL TRAJECTORY INDICATOR  AND THE BALL MOVEMENT  FUNCTION
 const Trajectory =document.querySelector(".Trajectory")// this is the trajectory holder 
 
 function createTrajectory(event){// this is the function that will make the ball trajectory in the game 
@@ -124,18 +124,57 @@ gamePage.addEventListener("mousemove",function(event){// iff the mouse moves
     }
 })
 
+function MoveTheBall(event){// this is the function that will move the pall 
+    const gamePosition= gamePage.getBoundingClientRect();// 
+    const mouseX= event.clientX - gamePosition.left; // this is the x cordinate of the shot
+    const mouseY= event.clientY - gamePosition.top; // this si the y cordinate of the shot 
+
+    const startingX = 500; // this is the starting x cordinate 
+    const startingY = 445; // this si the starting y  cordinamre 
+
+    const distanceX = mouseX - startingX;// this the distance it needs to move in the x direction 
+    const distanceY = mouseY - startingY;// this is the distance it neeeds to move in the y direction 
+
+
+    let position = 0; // this si the position variabel 
+
+    let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
+        position += 0.02
+
+        let x = startingX + distanceX * position;
+        let y = startingY + distanceY * position - 100 * 4 * position * (1 - position);
+
+        ball.style.left = x + "px";
+        ball.style.top = (y - 20) + "px";
+
+        if (position > 1){ // if the position is greater than one 
+            clearInterval(ballMovement); // stop the movement 
+        }
+
+    },20)
+
+
+
+    
+}
 
 
 
 //THIS IS FOR THE ANIMATION OF THE PLAYER KICKING WHEN YOU SHOOT
 const PlayerImage = document.querySelector(".PlayerImage");// this si the player image on the game screen 
 
-gamePage.addEventListener("click", function(){// if the game screen is clicked
+gamePage.addEventListener("click", function(event){// if the game screen is clicked
+    
+    
+    
     if (gameStarted === false || event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
         return; // dont do anything 
     }
 
     else { // otherwise change the image 
+
+        MoveTheBall(event);
+        
         PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
         
         setTimeout(function(){// this tracks the time and changes the image back after the click
