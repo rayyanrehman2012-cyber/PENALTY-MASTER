@@ -38,7 +38,32 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 // these are for the game function like timeres, playing score etc.
 const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 let gameStarted = false;// tracks weather or not the game has started or now 
+let gametimer = 0;//  thiss is the variable that will hold the time 
+let gameTIMER; // this will control the times 
+const gameTimeDisplay = document.queryselector(".gameTime");// this holds the in game time mer 
+const finalTime = document.querySelector("#finalTime");// this hold the final time played and will chow it to yo on the score screen 
 
+function StartGameTimeCOuntion(){ // this is te function that will trac te ime whe whe play the game 
+    gameTIMER = setInterval(function(){ // start the tiemmer, that refrehes every second 
+        gametimer++; // add to the timer once  ( repeats every second, so counts up py one scecond )
+
+        let minutes = Math.floor(gametimer/60); // calculates the minutes 
+        let seconds = gametimer % 60; // this calculates thes econds 
+
+        if (minutes<10){ // if the minutes are less than ten then add a zeo as a place holder 
+            minutes = "0" + minutes; //  this is what it will add  
+        }
+
+        if (seconds<10){ //  if the econd are less than ten then and add the jero as a place holder 
+            minutes = "0" + seconds;
+        }
+
+        gameTimeDisplay.textContent = "TIME "  +  minutes + ":" + seconds; // this is what it will dsplay on the clocl in the gamepage 
+
+
+
+    },1000) 
+}
 
 
 
