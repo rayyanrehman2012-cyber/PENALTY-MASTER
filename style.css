@@ -596,7 +596,7 @@ body {
     border-radius:20px;
     justify-content: center;
     align-items: center;
-    border:radius 30px;
+    border-radius: 30px;
 }
 
 .box {
@@ -656,7 +656,7 @@ body {
     position:absolute;
     width:1300px;
     height:600px;
-    border:9px solid white;
+    border:15px solid white;
     bottom:35%;
     left:50%;
     transform:translateX(-50%);
