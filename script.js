@@ -193,6 +193,7 @@ gamePage.addEventListener("mousemove",function(event){// iff the mouse moves
 
 function MoveTheBall(event){// this is the function that will move the pall 
     const gamePosition= gamePage.getBoundingClientRect();// 
+    gotlieSave = false;// makes sure that the golei save is off for now 
     const mouseX= event.clientX - gamePosition.left; // this is the x cordinate of the shot
     const mouseY= event.clientY - gamePosition.top; // this si the y cordinate of the shot 
 
@@ -206,17 +207,18 @@ function MoveTheBall(event){// this is the function that will move the pall
     let position = 0; // this si the position variabel 
 
     let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
-        position += 0.045
+        position += 0.045 // increases the position at this rate 
 
-        CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
-        let x = startingX + distanceX * position;
-        let y = startingY + distanceY * position - 100 * 4 * position * (1 - position);
+        let x = startingX + distanceX * position; // thiis is the x distance  that it will travel 
+        let y = startingY + distanceY * position - 100 * 4 * position * (1 - position); // this is the y distance that it will travel 
 
         ball.style.left = x + "px"; // this changes the left position of the ball in the css 
         ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
 
-        if (position > 1){ // if the position is greater than one 
+         CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
+
+        if (position > 1|| gotlieSave === true){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
 
             setTimeout(function(){ /// another timer function 
