@@ -556,9 +556,9 @@ body {
     font-family:'baloo 2';
     font-size:20px;
     font-weight:700;
-    background:  rgb(44, 94, 54);
+    background:  rgb(7, 29, 53);
     cursor: pointer;
-    transition:background 0.3s ease, transform 0.3s ease
+    transition:background 0.3s ease, transform 0.3s ease;
 }
 
 .pauseMenu button:hover{
@@ -627,4 +627,13 @@ body {
     background:rgb(102, 160, 114);
     cursor: pointer;
     transition:background 0.3s ease, transform 0.3 ease;
+}
+
+.Gamenet {
+    transform:  translateX(-50%) scale(0.8);
+    display: flex;
+    position: absolute;
+    top: -22%;
+    left: 50%;
+
 }
