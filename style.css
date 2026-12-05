@@ -690,8 +690,9 @@ body {
     width:35px;
     height:40px;
     left:50%;
-    top:75%;
+    top:85%;
     transform:translateX(-50%);
+    z-index:2;
 }
 
 
@@ -771,11 +772,11 @@ body {
     position:absolute;
     top:0;
     left:0;
-    z-index:3;
+    z-index:5;
     Pointer-Events:none;
 }
 
-.TrajectoryDots{
+.TrajectoryDot{
     background-color: rgb(255,255,255);
     border-radius:50%;
     position:absolute;

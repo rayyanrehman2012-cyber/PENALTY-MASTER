@@ -49,11 +49,10 @@ function createTrajectory(event){// this is the function that will make the ball
     Trajectory.innerHTML = "";// this will clear the previous dots 
 
     const ballposition = ball.getBoundingClientRect();// this gets the possition of the ball 
-
-    const startingXCordinate = ballposition.left + ballposition.width / 2;// this will have the starting x cordinate of the ball 
-    const startingYCordinate = ballposition.top + ballposition.height / 2;// this will get the y position of the ball 
-
     const gamePosition = gamePage.getBoundingClientRect();// this will get the position of the game screen 
+
+    const startingXCordinate = ballposition.left + ballposition.width / 2 - gamePosition.left;// this will have the starting x cordinate of the ball 
+    const startingYCordinate = ballposition.top + ballposition.height / 2 - gamePosition.top;// this will get the y position of the ball 
 
     const mouseX = event.clientX - gamePosition.left; // this will get the x position of the mouse 
     const mouseY = event.clientY - gamePosition.top;// this will get the y bosition of the mouse 
@@ -61,11 +60,24 @@ function createTrajectory(event){// this is the function that will make the ball
     const distanceX = mouseX - startingXCordinate;// this gets the x distance value
     const distanceY = mouseY - startingYCordinate;// this get the y distance value S
     
-    for(let i = 0; i<=23; i++){// this will create 23 dots for the trajectory
+    for(let i = 0; i<=23; i++){// for each of the 23  dots that will be made 
         const position = i / 23;// tis will ge the position the dot 
-        const x = startingXCordinate - gamePosition.left+ distanceX * position;// this will get the x cordinat
-        const y = startingYCordinate - gamePosition.top + distanceY* position - 100* 4 *position *(1-position);// this will get the y cordinate and the curve of the indicator
+        const x = startingXCordinate + distanceX * position;// this will get the x cordinat
+        const y = startingYCordinate + distanceY * position - 100* 4 *position *(1-position);// this will get the y cordinate and the curve of the indicator
 
+        const dot = document.createElement("div");// this will creat a div for the dot in the html 
+
+        dot.classList.add("TrajectoryDot");// this will add the class to the dots
+
+        dot.style.left = x + "px"; // thsi will give the x value to the dots css 
+        dot.style.top = y +"px";// this iwll give the y valus to the dots S
+        
+        const dotSize = 12 - (position * 8) // this gets the dot size by making the first dot the biggest 
+
+        dot.style.width = dotSize + "px";// give the width 
+        dot.style.height = dotSize + "px";// gives the height
+
+        Trajectory.appendChild(dot);// this will add the dot to the div
         
     }; 
 }
