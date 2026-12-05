@@ -139,13 +139,13 @@ function MoveTheBall(event){// this is the function that will move the pall
     let position = 0; // this si the position variabel 
 
     let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
-        position += 0.02
+        position += 0.045
 
         let x = startingX + distanceX * position;
         let y = startingY + distanceY * position - 100 * 4 * position * (1 - position);
 
-        ball.style.left = x + "px";
-        ball.style.top = (y - 20) + "px";
+        ball.style.left = x + "px"; // this changes the left position of the ball in the css 
+        ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
 
         if (position > 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
