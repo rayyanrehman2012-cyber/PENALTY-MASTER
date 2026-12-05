@@ -31,8 +31,19 @@ const GameStart = document.querySelector(".GameStart");// this is the game start
 const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
 
 
+
+
+
+
+
 // these are for the game function like timeres, playing score etc.
 let gameStarted = false;// tracks weather or not the game has started or now 
+
+
+
+
+
+
 
 //This is for the games animation of the player kicking 
 const PlayerImage = document.querySelector(".PlayerImage");// this si the player image on the game screen 
@@ -51,12 +62,19 @@ gamePage.addEventListener("click", function(){// if the game screen is clicked
     else { // otherwise change the image 
         PlayerImage.src = "IMAGES/gamePlayerKicking.png";// change the image to the kicking player image
         
-        setTimeout(function(){// 
+        setTimeout(function(){// this tracks the time and changes the image back after the click
             PlayerImage.src = "IMAGES/gamePlayerStanding.png";// change the image to the standing player image
         }, 500)//  helf seondd chang ethe image back 
     }
-
 })
+
+
+
+
+
+
+
+
 
 
 

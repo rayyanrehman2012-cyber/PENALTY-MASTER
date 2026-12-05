@@ -722,3 +722,18 @@ body {
     width: 200px;
     height: auto;
 }
+
+.Crowd{
+    position:absolute;
+    top:-35%;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content: center;
+    z-index:2;
+}
+
+.Crowd img {
+    width:33.33%;
+    height:auto;
+}
