@@ -651,13 +651,23 @@ body {
     pointer-events:none;
 }
 
-
 .PenaltyArea{
     position:absolute;
-    width:1300px;
+    width:1800px;
     height:600px;
-    border:15px solid white;
+    border:15px solid rgb(255, 255, 255);
     bottom:35%;
+    left:50%;
+    transform:translateX(-50%);
+    box-sizing:border-box;
+}
+
+.GoalArea{
+    position:absolute;
+    width:65%;
+    height:45%;
+    border:10px solid rgb(255, 255, 255);
+    top:0;
     left:50%;
     transform:translateX(-50%);
     box-sizing:border-box;
