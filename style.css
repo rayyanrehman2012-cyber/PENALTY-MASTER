@@ -753,7 +753,7 @@ body {
     filter:brightness(55%);
 }
 
-.score, .High-Score {
+.score, .High-Score, .gameTime {
     width:auto;
     padding-left: 7px;
     padding-right: 7px;
@@ -769,8 +769,14 @@ body {
 }
 
 .score{
-    left:10%;
+    left:2%;
     background: #000125;
+}
+
+.gameTime {
+     left: 12%;
+    background: #033b0d;
+
 }
 
 .High-Score{

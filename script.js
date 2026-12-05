@@ -33,9 +33,16 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 
 
 
+
+
 // these are for the game function like timeres, playing score etc.
 const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 let gameStarted = false;// tracks weather or not the game has started or now 
+
+
+
+
+
 
 
 
@@ -67,6 +74,9 @@ function MoveTheGoalie(){
 let HighScore = localStorage.getItem("High-Score")|| 0;// this iwll get the high score from the local storage, or it willshow zero
 const highScoreD = document.querySelector(".High-Score")// this is the high score display on the game screen
 highScoreD.textContent = "HIGH SCORE: " + HighScore;// this will shwo the high score on the game screen 
+
+
+
 
 
 
@@ -167,6 +177,9 @@ function MoveTheBall(event){// this is the function that will move the pall
 
 
 
+
+
+
 //THIS IS FOR THE ANIMATION OF THE PLAYER KICKING WHEN YOU SHOOT
 const PlayerImage = document.querySelector(".PlayerImage");// this si the player image on the game screen 
 
@@ -191,6 +204,9 @@ gamePage.addEventListener("click", function(event){// if the game screen is clic
         }, 500)//  helf seondd chang ethe image back 
     }
 })
+
+
+
 
 
 

@@ -46,3 +46,9 @@ The game is simple, wherever you mouse is when you click, that where the pall wi
 - i gave the player a ckicking animation which makes his leg kick the pall when you click
 - i added the crowed to the game, udjusted for brighness,
 - i added the divider between the crwed and the the feild so that there is a clear distiction and so that i looks good 
+- I added a trajectory indicator to the game, which shows you how the ball will move when you shoo(click)
+- then i added mvement to the goalie, he moves left and right and a gonsant speed, 
+- i also a dded the shooting function, which shoots the ball on the trajectory shwosn, and then after half a second, it resets the ball 
+- i added a highscore display, that shows you highes score on the game, but i havent done the main score traning part for it yet, that will happen after i  add the game function and stuff 
+
+
