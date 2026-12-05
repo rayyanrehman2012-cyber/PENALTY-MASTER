@@ -701,7 +701,7 @@ body {
     width: 250px;
     height:auto;
     bottom:10%;
-    left: 50%;
+    left: 500px;
     transform: translateX(-50%);
 }
 
