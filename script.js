@@ -7,8 +7,6 @@ const scoreScreen = document.getElementById("scoreScreen") // this is the score 
 
 
 
-
-
 // these are the different buttons on the game screen 
 const instructionsButton = document.querySelector("#instructionsButton");// this is the instrcution button on the main menu screen 
 const BackButtonInstructionScreen = document.querySelector(".BackButtonInstructionScreen");// this is the back bitton on the instruction screen 
@@ -23,12 +21,11 @@ const mainMenuButton = document.querySelector("#mainMenuButton");// this is tjhe
 
 
 
-
-
 // the are other menues or screen in the game, ( they come under diffferent screens which is why there seperates)
 const PauseOverlayScreen = document.querySelector(".PauseOverlayScreen");// this is the pause overly or the screen that shows up when the game s paused(the background)
 const GameStart = document.querySelector(".GameStart");// this is the game starting page, that shows hup before the game starts 
 const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu 
+const gameoveroverlay = document.querySelector(".gameoveroverlay")// this is the game over overlay screen 
 
 
 
@@ -237,20 +234,47 @@ function MoveTheBall(event){// this is the function that will move the pall
                      
             CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
-            if (gotlieSave === false){ // if the galie didnt save the ball then 
-                 
-                if(GOALCHECK() === true){ // if a goal was scored then 
-                   score = score + 10 ;// add posint 
+            if (gotlieSave === true){
+                gameoveroverlay.style.display = "Flex"
+                pauseButton.style.display = "none";
 
-                   scoreDisplay.textContent = "SCORE: " + score;// update the score display
+                gameStarted = false; // game has ended 
+                clearInterval(gameTIMER)// stops the timer 
+                clearInterval(goalieMovement);// stops the golie 
+
+            }
+
+            else if (gotlieSave === false){ // if the galie didnt save the ball then 
+                    
+                
+                if(MISSCHECK() === true){
+                    gameoveroverlay.style.display = "Flex" // shows 
+                    pauseButton.style.display = "none"; // hides 
+
+                    gameStarted = false; // game has ended 
+                    clearInterval(gameTIMER)// stops the timer 
+                    clearInterval(goalieMovement);// stops the golie 
+                    clearinterval
+
                 }
 
-                setTimeout(function(){ /// another timer function 
+                else if(GOALCHECK() === true){ // if a goal was scored then 
+                    score = score + 10 ;// add posint 
 
-                    ball.style.left = "500px"; // then move the pall back to te oiginal position 
-                    ball.style.top = "435px"; // move the ball to the original position 
+                    scoreDisplay.textContent = "SCORE: " + score;// update the score display
+                    
+                    setTimeout(function(){ /// another timer function 
+
+                        ball.style.left = "500px"; // then move the pall back to te oiginal position 
+                        ball.style.top = "435px"; // move the ball to the original position 
         
-                },500) // fait half a second 
+                    },500) // fait half a second 
+                
+                
+                
+                }
+
+                
             }   
         }
 
@@ -310,10 +334,6 @@ document.querySelectorAll("button").forEach(function(button){ // find all the bu
 
 
 
-
-
-
-
 // THIS IS FOR THE SCORING COLITION FUNCTION 
 function GOALCHECK(){
     const ballPosition = ball.getBoundingClientRect();// gets the balls postions
@@ -328,7 +348,18 @@ function GOALCHECK(){
 
 }
 
+// THIS IS TO CHECK IF YOU MISSED THE BALL COMPLETLY OFFF THE GOAL
+function MISSCHECK(){// Check if the ball missed the goal poast 
+    const ballPosition = ball.getBoundingClientRect();;// this gets the ball position 
+    const netPosition = document.querySelector(".ScoreHitbox").getBoundingClientRect();// this gets the position of the nett 
 
+    if(ballPosition.right < netPosition.left || ballPosition.left > netPosition.right ||  ballPosition.bottom < netPosition.top || ballPosition.top > netPosition.bottom){// if the net is  notinsdie the 
+
+        return true; // missed 
+    }
+
+    return false;// didnt miss 
+}
 
 
 
