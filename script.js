@@ -66,6 +66,10 @@ let gametimer = 0;//  thiss is the variable that will hold the time
 let gameTIMER; // this will control the times 
 const gameTimeDisplay = document.querySelector(".gameTime");// this holds the in game time mer 
 const finalTime = document.querySelector("#finalTime");// this hold the final time played and will chow it to yo on the score screen 
+let isBallMoving = false;// is the ball cuttently moving?
+
+
+
 
 function StartGameTimeCOuntion(){ // this is te function that will trac te ime whe whe play the game 
     gameTIMER = setInterval(function(){ // start the tiemmer, that refrehes every second 
@@ -120,11 +124,11 @@ function MoveTheGoalie(){// this fucntion moves the colie
     
     goaliePosition += goalieSpeed * goalieDirection;// this will animate the goalie 
 
-    if(goaliePosition >=600 || goaliePosition <= 180){
+    if(goaliePosition >=600 || goaliePosition <= 180){ // if the golie reaches the ends of the goal post 
         goalieDirection = goalieDirection  * -1;// changes the goalie direction 
     }
 
-    goalie.style.left = goaliePosition + "px";
+    goalie.style.left = goaliePosition + "px"; // officiall changes the valu within the css 
   
 }
 
@@ -229,6 +233,7 @@ gamePage.addEventListener("mousemove",function(event){// iff the mouse moves
 function MoveTheBall(event){// this is the function that will move the pall 
     const gamePosition= gamePage.getBoundingClientRect();// 
     gotlieSave = false;// makes sure that the golei save is off for now 
+    isBallMoving = true;// the ball is moving now
     const mouseX= event.clientX - gamePosition.left; // this is the x cordinate of the shot
     const mouseY= event.clientY - gamePosition.top; // this si the y cordinate of the shot 
 
@@ -251,7 +256,7 @@ function MoveTheBall(event){// this is the function that will move the pall
 
         if (position >= 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
-                     
+            isBallMoving = false;        
             CheckGoalieSave() // this runs ths colition check function(the goallie save funtion:)
 
             if (gotlieSave === true){
@@ -306,7 +311,7 @@ const PlayerImage = document.querySelector(".PlayerImage");// this si the player
 gamePage.addEventListener("click", function(event){// if the game screen is clicked
     
     
-    if (gameStarted === false || gotlieSave===true|| event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
+    if (gameStarted === false || isBallMoving === true ||gotlieSave===true|| event.target.closest(".pauseButton") || event.target.closest(".GameStart") || event.target.closest(".pauseMenu")) {// if the game hassent started, or if the tings clicked are the menu or the pause putton ansstuff        
         return; // dont do anything 
     }
 
