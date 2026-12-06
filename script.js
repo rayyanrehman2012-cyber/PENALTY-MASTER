@@ -7,6 +7,9 @@
 
 
 
+
+
+
 // these are the DIFFERENT SCREENS IN THIS GAME
 const MainMenu = document.querySelector(".MainMenu");// this is the main menu/start screen in this game 
 const InstructionsPage = document.querySelector(".InstructionsPage");// this is the instruction screen in this game 
@@ -52,7 +55,7 @@ const gameoveroverlay = document.querySelector(".gameoveroverlay")// this is the
 let score = 0;// this hold the value of the score 
 const scoreDisplay = document.querySelector(".score");// ths hold the value of the score 
 const finalScore = document.querySelector("#finalScore");// this will hold the final score on the score screen 
-
+const finalHighScore = document.querySelector("#HIGHESTSCORE"); // this wll hold the final high score 
 
 
 
@@ -283,6 +286,9 @@ function MoveTheBall(event){// this is the function that will move the pall
 
                 else if(GOALCHECK() === true){ // if a goal was scored then 
                     score = score + 10 ;// add posint 
+                    HighScore = score;
+                    localStorage.setItem("High-Score", HighScore);
+                    highScoreD.textContent = "HIGH SCORE: " + HighScore;
 
                     ScoreSound.currentTime = 0; // start the sound from the beigining
                     ScoreSound.play();// play it 
@@ -483,6 +489,7 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         ResetGameTimer();// this wil reset the timer 
         gotlieSave = false;// the golie didnt tave the ball 
         goalieSpeed = 5;// reset the goalie speed 
+        finalHighScore.textContent = HighScore;// the highscore 
 
 })
 
@@ -519,5 +526,6 @@ gameoveroverlay.addEventListener("click", function(){// if the game over overlay
     StopGameTimer(); // stop timer and transfer final tim
     gamePage.style.display = "none";// hid the game page 
     scoreScreen.style.display = "block"// show the score screen 
+    finalHighScore.textContent = HighScore;// shows the high score 
 })
 

@@ -49,6 +49,7 @@ The game is simple, wherever you mouse is when you click, that where the pall wi
 - I added a trajectory indicator to the game, which shows you how the ball will move when you shoo(click)
 - then i added mvement to the goalie, he moves left and right and a gonsant speed, 
 - i also a dded the shooting function, which shoots the ball on the trajectory shwosn, and then after half a second, it resets the ball 
-- i added a highscore display, that shows you highes score on the game, but i havent done the main score traning part for it yet, that will happen after i  add the game function and stuff 
-
+- i added a highscore display, that shows you highes score on the game
+-i added function the track wether the pall scored, missed or cout taved by the keeper, and the sped of the keeper increases everytime you score.
+- also added a ame over screen, which pops up as soon as you fail to scoree, i tested for fugs and i believe that this is full fucntional now 
 
