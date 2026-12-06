@@ -61,8 +61,7 @@ const finalScore = document.querySelector("#finalScore");// this will hold the f
 
 //THIS IS FOR THE SCOREING SOUND EFFECTS
 const ScoreSound = new Audio("AUDIOS/cheering.mp3");// this will hold the sound whichw ee will play eveyrime the parson scores 
-
-
+const lose = new Audio("AUDIOS/lose.mp3");// the dink sound 
 
 
 
@@ -272,6 +271,10 @@ function MoveTheBall(event){// this is the function that will move the pall
                 gameoveroverlay.style.display = "Flex"
                 pauseButton.style.display = "none";
 
+                
+                lose.currentTime = 0; // start the sound from the beigining
+                lose.play();// play it 
+
                 gameStarted = false; // game has ended 
                 clearInterval(gameTIMER)// stops the timer 
                 clearInterval(goalieMovement);// stops the golie 
@@ -283,6 +286,9 @@ function MoveTheBall(event){// this is the function that will move the pall
                     gameoveroverlay.style.display = "Flex" // shows 
                     pauseButton.style.display = "none"; // hides 
 
+                    lose.currentTime = 0; // start the sound from the beigining
+                    lose.play();// play it 
+
                     gameStarted = false; // game has ended 
                     clearInterval(gameTIMER)// stops the timer 
                     clearInterval(goalieMovement);// stops the golie 
@@ -293,9 +299,9 @@ function MoveTheBall(event){// this is the function that will move the pall
                     score = score + 10 ;// add posint 
 
                     ScoreSound.currentTime = 0; // start the sound from the beigining
-                    ScoreSound.play();
+                    ScoreSound.play();// play it 
 
-                    goalieSpeed = goalieSpeed +0.75;
+                    goalieSpeed = goalieSpeed +2;
 
                     scoreDisplay.textContent = "SCORE: " + score;// update the score display
                     
