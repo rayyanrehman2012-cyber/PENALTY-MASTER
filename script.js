@@ -167,6 +167,7 @@ function CheckGoalieSave(){ // checks if the golie svaed the balle
 
 
 
+
 /// THIS IS FOR THE HIGH SCORE ON THE GAME SCREEN AND SCORE SCREEN
 let HighScore = localStorage.getItem("High-Score")|| 0;// this iwll get the high score from the local storage, or it willshow zero
 const highScoreD = document.querySelector(".High-Score")// this is the high score display on the game screen
