@@ -102,7 +102,6 @@ function StartGameTimeCOuntion(){ // this is te function that will trac te ime w
 function StopGameTimer(){// this function stops the live time when you puse  the game
     clearInterval(gameTIMER);// clears the timere 
     finalTime.textContent = gameTimeDisplay.textContent.replace("TIME: ", "");// replace the time on the score screen whit te time u have 
-
 }
 
 function ResetGameTimer(){
@@ -137,7 +136,6 @@ function MoveTheGoalie(){// this fucntion moves the colie
     }
 
     goalie.style.left = goaliePosition + "px"; // officiall changes the valu within the css 
-  
 }
 
 
@@ -152,7 +150,6 @@ let gotlieSave = false;// this checks if the pall hit the golie
 function CheckGoalieSave(){ // checks if the golie svaed the balle 
     const ballPosition = ball.getBoundingClientRect();// gets the ball's position
     const goaliePosition = document.querySelector(".goalieHitbox").getBoundingClientRect();// gets the blocking rage positions 
-
 
     if (ballPosition.left<goaliePosition.right && ballPosition.right >goaliePosition.left && ballPosition.top< goaliePosition.bottom && ballPosition.bottom> goaliePosition.top){ // id he ball and goalie are tuchhing in any ways then 
 
@@ -191,16 +188,12 @@ const Trajectory =document.querySelector(".Trajectory")// this is the trajectory
 
 function createTrajectory(event){// this is the function that will make the ball trajectory in the game 
     Trajectory.innerHTML = "";// this will clear the previous dots 
-
     const ballposition = ball.getBoundingClientRect();// this gets the possition of the ball 
     const gamePosition = gamePage.getBoundingClientRect();// this will get the position of the game screen 
-
     const startingXCordinate = 500;// this will have the starting x cordinate of the ball 
     const startingYCordinate = 445// this will get the y position of the ball 
-
     const mouseX = event.clientX - gamePosition.left; // this will get the x position of the mouse 
     const mouseY = event.clientY - gamePosition.top;// this will get the y bosition of the mouse 
-
     const distanceX = mouseX - startingXCordinate;// this gets the x distance value
     const distanceY = mouseY - startingYCordinate;// this get the y distance value S
     
@@ -222,7 +215,6 @@ function createTrajectory(event){// this is the function that will make the ball
         dot.style.height = dotSize + "px";// gives the height
 
         Trajectory.appendChild(dot);// this will add the dot to the div
-        
     }; 
 }
 
@@ -233,21 +225,20 @@ gamePage.addEventListener("mousemove",function(event){// iff the mouse moves
     }
     
     // 
-    else{ // if it has started then 
+    else { // if it has started then 
         createTrajectory(event)// run the funtion 
     }
 })
 
 function MoveTheBall(event){// this is the function that will move the pall 
+
     const gamePosition= gamePage.getBoundingClientRect();// 
     gotlieSave = false;// makes sure that the golei save is off for now 
     isBallMoving = true;// the ball is moving now
     const mouseX= event.clientX - gamePosition.left; // this is the x cordinate of the shot
     const mouseY= event.clientY - gamePosition.top; // this si the y cordinate of the shot 
-
     const startingX = 500; // this is the starting x cordinate 
     const startingY = 445; // this si the starting y  cordinamre 
-
     const distanceX = mouseX - startingX;// this the distance it needs to move in the x direction 
     const distanceY = mouseY - startingY;// this is the distance it neeeds to move in the y direction 
 
@@ -255,13 +246,10 @@ function MoveTheBall(event){// this is the function that will move the pall
 
     let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
         position += 0.045 // increases the position at this rate 
-
         let x = startingX + distanceX * position; // thiis is the x distance  that it will travel 
         let y = startingY + distanceY * position - 100 * 4 * position * (1 - position); // this is the y distance that it will travel 
-
         ball.style.left = x + "px"; // this changes the left position of the ball in the css 
         ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
-
         if (position >= 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
             isBallMoving = false;        
@@ -271,7 +259,6 @@ function MoveTheBall(event){// this is the function that will move the pall
                 gameoveroverlay.style.display = "Flex"
                 pauseButton.style.display = "none";
 
-                
                 lose.currentTime = 0; // start the sound from the beigining
                 lose.play();// play it 
 
@@ -292,7 +279,6 @@ function MoveTheBall(event){// this is the function that will move the pall
                     gameStarted = false; // game has ended 
                     clearInterval(gameTIMER)// stops the timer 
                     clearInterval(goalieMovement);// stops the golie 
-
                 }
 
                 else if(GOALCHECK() === true){ // if a goal was scored then 
@@ -311,7 +297,6 @@ function MoveTheBall(event){// this is the function that will move the pall
                         ball.style.top = "435px"; // move the ball to the original position 
         
                     },500) // fait half a second 
-                
                 }
             }   
         }

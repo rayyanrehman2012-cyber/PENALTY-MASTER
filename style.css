@@ -627,7 +627,12 @@ body {
     font-weight:700;
     background:rgb(102, 160, 114);
     cursor: pointer;
-    transition:background 0.3s ease, transform 0.3 ease;
+    transition:background 0.3s ease transform 0.3 ease;
+}
+
+.box button:hover{
+    background:rgb(7, 54, 17);
+    transform: scale(1.02)
 }
 
 .Gamenet {
