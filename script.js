@@ -61,7 +61,6 @@ const finalScore = document.querySelector("#finalScore");// this will hold the f
 
 //THIS IS FOR THE SCOREING SOUND EFFECTS
 const ScoreSound = new Audio("AUDIOS/cheering.mp3");// this will hold the sound whichw ee will play eveyrime the parson scores 
-ScoreSound.playbackRate = 2;// play this sound in twisc ethe speeds 
 
 
 
