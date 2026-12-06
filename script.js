@@ -59,6 +59,16 @@ const finalScore = document.querySelector("#finalScore");// this will hold the f
 
 
 
+//THIS IS FOR THE SCOREING SOUND EFFECTS
+const ScoreSound = new Audio("AUDIOS/cheering.mp3");// this will hold the sound whichw ee will play eveyrime the parson scores 
+ScoreSound.playbackRate = 2;// play this sound in twisc ethe speeds 
+
+
+
+
+
+
+
 // these are for the game function like timeres, playing score etc.
 const ball = document.querySelector(".ball")// this is the soccer ball in the game 
 let gameStarted = false;// tracks weather or not the game has started or now 
@@ -160,7 +170,6 @@ function CheckGoalieSave(){ // checks if the golie svaed the balle
         ball.style.top = (catchY  - gamePosition.top - 20) + "px" // chang ehte value of the top position as well 
     }
 }
-
 
 
 
@@ -278,11 +287,14 @@ function MoveTheBall(event){// this is the function that will move the pall
                     gameStarted = false; // game has ended 
                     clearInterval(gameTIMER)// stops the timer 
                     clearInterval(goalieMovement);// stops the golie 
-                    clearinterval
+
                 }
 
                 else if(GOALCHECK() === true){ // if a goal was scored then 
                     score = score + 10 ;// add posint 
+
+                    ScoreSound.currentTime = 0; // start the sound from the beigining
+                    ScoreSound.play();
 
                     goalieSpeed = goalieSpeed +0.75;
 
