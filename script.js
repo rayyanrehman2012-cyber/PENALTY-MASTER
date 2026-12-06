@@ -35,6 +35,7 @@ const pauseMenu = document.querySelector(".pauseMenu");// this is the pause menu
 // this is for the score function 
 let score = 0;// this hold the value of the score 
 const scoreDisplay = document.querySelector(".score");// ths hold the value of the score 
+const finalScore = document.querySelector("#finalScore");// this will hold the final score on the score screen 
 
 
 
@@ -349,6 +350,7 @@ BackButtonInstructionScreen.addEventListener("click", function(){// oif the istr
 playButton.addEventListener("click", function(){// oif the istruction button is clicked 
     MainMenu.style.display = "none";// the hid the main meny screen 
     gamePage.style.display="block"// then show the instructions page 
+    GameStart.style.display="flex"
 
 })
 
@@ -358,9 +360,11 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     scoreScreen.style.display="none";// hide this screen 
     gameStarted = true;// the game has started 
     goalieMovement = setInterval(MoveTheGoalie, 20);// starts the goalie movement 
-    StartGameTimeCOuntion(); // this will start the game time counting 
     gotlieSave = false;  // the goal hassent been saved yets 
     score = 0;// resets the score
+    scoreDisplay.textContent = "SCORE: 0";// resets the score 
+    ResetGameTimer();// resets the times 
+    StartGameTimeCOuntion(); // this will start the game time counting 
 
 });
 
@@ -404,6 +408,7 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         pauseMenu.style.display="none";// hides this page;
         PauseOverlayScreen.style.display = "none";// hides this page as well 
         gamePage.style.display="none";// hides this as well
+        finalScore.textContent = score;// show this score 
         scoreScreen.style.display="block";// shows this screen to the person  
         StopGameTimer();// thiss will stop the timer and show the time on the score screen 
         ResetGameTimer();// this wil reset the timer 
@@ -417,12 +422,16 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     pauseMenu.style.display="none";// hide 
     pauseButton.style.display="none"; // show
     gameStarted = false;// the game hassent started yet 
+    score = 0;// to reset the score 
+    scoreDisplay.textContent = "SCORE: 0"; // to reset the score 
 })
 
 mainMenuButton.addEventListener("click", function(){// if the main menu button is clicked then 
     scoreScreen.style.display="none";// hide this page;
     gamePage.style.display="none";// hide this page;
     MainMenu.style.display="block";// show this page 
+    score = 0; // to reset the score 
+    scoreDisplay.textContent = "SCORE: 0"; // to reset the score 
 })
 
 
