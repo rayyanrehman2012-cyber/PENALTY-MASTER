@@ -1,9 +1,21 @@
-// these are the DIFFERENT SCREENS IN THIS GAME
+// THIS GAME WAS STARTED IN BONUS WEEK # OF THIRDSPACE
+//ITS MADE BY ZAYAN AND RAYYAN
+// THIS IS WHERE WE DID OUR MAKE UP TIMES (12.2 & 11 HOURS)
 
+
+
+
+
+
+// these are the DIFFERENT SCREENS IN THIS GAME
 const MainMenu = document.querySelector(".MainMenu");// this is the main menu/start screen in this game 
 const InstructionsPage = document.querySelector(".InstructionsPage");// this is the instruction screen in this game 
 const gamePage = document.querySelector(".gamePage");// this is the game screen
 const scoreScreen = document.getElementById("scoreScreen") // this is the score screen, which will show up when the game is over 
+
+
+
+
 
 
 
@@ -21,6 +33,9 @@ const mainMenuButton = document.querySelector("#mainMenuButton");// this is tjhe
 
 
 
+
+
+
 // the are other menues or screen in the game, ( they come under diffferent screens which is why there seperates)
 const PauseOverlayScreen = document.querySelector(".PauseOverlayScreen");// this is the pause overly or the screen that shows up when the game s paused(the background)
 const GameStart = document.querySelector(".GameStart");// this is the game starting page, that shows hup before the game starts 
@@ -29,10 +44,17 @@ const gameoveroverlay = document.querySelector(".gameoveroverlay")// this is the
 
 
 
+
+
+
+
 // this is for the score function 
 let score = 0;// this hold the value of the score 
 const scoreDisplay = document.querySelector(".score");// ths hold the value of the score 
 const finalScore = document.querySelector("#finalScore");// this will hold the final score on the score screen 
+
+
+
 
 
 
@@ -87,15 +109,14 @@ function ResetGameTimer(){
 
 
 
-
 /// THIS IS FOR MOVING THE GOALIE 
 let goalieMovement;
 const goalie = document.querySelector(".goalie")// this is the goalie on the game screen 
-let goalieSpeed = 2;// this is the speed of the goalie, which is will move at
+let goalieSpeed = 5;// this is the speed of the goalie, which is will move at
 let goalieDirection = 1;// this is the direction of the goalie, which will change when he  reaches the end of the neeet
 let goaliePosition = 500; // this is the golies position (starting one)
 
-function MoveTheGoalie(){
+function MoveTheGoalie(){// this fucntion moves the colie 
     
     goaliePosition += goalieSpeed * goalieDirection;// this will animate the goalie 
 
@@ -112,10 +133,11 @@ function MoveTheGoalie(){
 
 
 
+
 ///THIS IS FOR THE COLIE AND BALL COLITION MECHANICS 
 let gotlieSave = false;// this checks if the pall hit the golie 
 
-function CheckGoalieSave(){
+function CheckGoalieSave(){ // checks if the golie svaed the balle 
     const ballPosition = ball.getBoundingClientRect();// gets the ball's position
     const goaliePosition = document.querySelector(".goalieHitbox").getBoundingClientRect();// gets the blocking rage positions 
 
@@ -139,11 +161,12 @@ function CheckGoalieSave(){
 
 
 
+
+
 /// THIS IS FOR THE HIGH SCORE ON THE GAME SCREEN AND SCORE SCREEN
 let HighScore = localStorage.getItem("High-Score")|| 0;// this iwll get the high score from the local storage, or it willshow zero
 const highScoreD = document.querySelector(".High-Score")// this is the high score display on the game screen
 highScoreD.textContent = "HIGH SCORE: " + HighScore;// this will shwo the high score on the game screen 
-
 
 
 
@@ -215,19 +238,16 @@ function MoveTheBall(event){// this is the function that will move the pall
     const distanceX = mouseX - startingX;// this the distance it needs to move in the x direction 
     const distanceY = mouseY - startingY;// this is the distance it neeeds to move in the y direction 
 
-
     let position = 0; // this si the position variabel 
 
     let ballMovement = setInterval(function(){// this is the  the function  that  will do th movment 
         position += 0.045 // increases the position at this rate 
-
 
         let x = startingX + distanceX * position; // thiis is the x distance  that it will travel 
         let y = startingY + distanceY * position - 100 * 4 * position * (1 - position); // this is the y distance that it will travel 
 
         ball.style.left = x + "px"; // this changes the left position of the ball in the css 
         ball.style.top = (y - 20) + "px"; // this changes the top positionn  of the ball i the css 
-
 
         if (position >= 1){ // if the position is greater than one 
             clearInterval(ballMovement); // stop the movement 
@@ -241,12 +261,10 @@ function MoveTheBall(event){// this is the function that will move the pall
                 gameStarted = false; // game has ended 
                 clearInterval(gameTIMER)// stops the timer 
                 clearInterval(goalieMovement);// stops the golie 
-
             }
 
             else if (gotlieSave === false){ // if the galie didnt save the ball then 
                     
-                
                 if(MISSCHECK() === true){
                     gameoveroverlay.style.display = "Flex" // shows 
                     pauseButton.style.display = "none"; // hides 
@@ -255,11 +273,12 @@ function MoveTheBall(event){// this is the function that will move the pall
                     clearInterval(gameTIMER)// stops the timer 
                     clearInterval(goalieMovement);// stops the golie 
                     clearinterval
-
                 }
 
                 else if(GOALCHECK() === true){ // if a goal was scored then 
                     score = score + 10 ;// add posint 
+
+                    goalieSpeed = goalieSpeed +0.75;
 
                     scoreDisplay.textContent = "SCORE: " + score;// update the score display
                     
@@ -271,13 +290,9 @@ function MoveTheBall(event){// this is the function that will move the pall
                     },500) // fait half a second 
                 
                 }
-
-                
             }   
         }
-
     },20)
- 
 }
 
 
@@ -332,6 +347,10 @@ document.querySelectorAll("button").forEach(function(button){ // find all the bu
 
 
 
+
+
+
+
 // THIS IS FOR THE SCORING COLITION FUNCTION 
 function GOALCHECK(){
     const ballPosition = ball.getBoundingClientRect();// gets the balls postions
@@ -346,6 +365,12 @@ function GOALCHECK(){
 
 }
 
+
+
+
+
+
+
 // THIS IS TO CHECK IF YOU MISSED THE BALL COMPLETLY OFFF THE GOAL
 function MISSCHECK(){// Check if the ball missed the goal poast 
     const ballPosition = ball.getBoundingClientRect();;// this gets the ball position 
@@ -358,6 +383,8 @@ function MISSCHECK(){// Check if the ball missed the goal poast
 
     return false;// didnt miss 
 }
+
+
 
 
 
@@ -395,6 +422,8 @@ GameStart.addEventListener("click", function(){// if the game start screen is cl
     scoreDisplay.textContent = "SCORE: 0";// resets the score 
     ResetGameTimer();// resets the times 
     StartGameTimeCOuntion(); // this will start the game time counting 
+    goalieSpeed = 5;// reset the goalie speed 
+
 
 });
 
@@ -432,6 +461,8 @@ restartButton.addEventListener("click", function(){// if the restart game button
     goalie.style.left = goaliePosition + "px";// moves the goalie back to the starting position
     ball.style.left = "500px";// reset the ball's horizontal position
     ball.style.top = "435px";// reset the ball's vertical position
+    goalieSpeed = 5;// reset the goalie speed 
+
 })
 
 ForfeitButton.addEventListener("click", function(){// if the forfeir button is clicked then 
@@ -442,7 +473,9 @@ ForfeitButton.addEventListener("click", function(){// if the forfeir button is c
         scoreScreen.style.display="block";// shows this screen to the person  
         StopGameTimer();// thiss will stop the timer and show the time on the score screen 
         ResetGameTimer();// this wil reset the timer 
-        gotlieSave = false;
+        gotlieSave = false;// the golie didnt tave the ball 
+        goalieSpeed = 5;// reset the goalie speed 
+
 })
 
 PlayAnotherButton.addEventListener("click", function(){// if the play again button on the score scrreen is cliciedk then 
@@ -458,6 +491,8 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     goalie.style.left = goaliePosition + "px";// moves the goalie back to the starting position
     ball.style.left = "500px";// reset the ball's horizontal position
     ball.style.top = "435px";// reset the ball's vertical position
+     goalieSpeed = 5;// reset the goalie speed 
+
 
 })
 
@@ -467,10 +502,13 @@ mainMenuButton.addEventListener("click", function(){// if the main menu button i
     MainMenu.style.display="block";// show this page 
     score = 0; // to reset the score 
     scoreDisplay.textContent = "SCORE: 0"; // to reset the score 
+    goalieSpeed = 5;// reset the goalie speed 
 })
 
 gameoveroverlay.addEventListener("click", function(){// if the game over overlay is clicked then 
 
+    finalScore.textContent = score; // show the final score
+    StopGameTimer(); // stop timer and transfer final tim
     gamePage.style.display = "none";// hid the game page 
     scoreScreen.style.display = "block"// show the score screen 
 })
