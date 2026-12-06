@@ -270,8 +270,6 @@ function MoveTheBall(event){// this is the function that will move the pall
         
                     },500) // fait half a second 
                 
-                
-                
                 }
 
                 
@@ -381,7 +379,8 @@ BackButtonInstructionScreen.addEventListener("click", function(){// oif the istr
 playButton.addEventListener("click", function(){// oif the istruction button is clicked 
     MainMenu.style.display = "none";// the hid the main meny screen 
     gamePage.style.display="block"// then show the instructions page 
-    GameStart.style.display="flex"
+    GameStart.style.display="flex" // show this page 
+    gameoveroverlay.style.display = "none" // hid this page as wells 
 
 })
 
@@ -455,6 +454,11 @@ PlayAnotherButton.addEventListener("click", function(){// if the play again butt
     gameStarted = false;// the game hassent started yet 
     score = 0;// to reset the score 
     scoreDisplay.textContent = "SCORE: 0"; // to reset the score 
+    gameoveroverlay.style.display = "none" // hid this page as wells 
+    goalie.style.left = goaliePosition + "px";// moves the goalie back to the starting position
+    ball.style.left = "500px";// reset the ball's horizontal position
+    ball.style.top = "435px";// reset the ball's vertical position
+
 })
 
 mainMenuButton.addEventListener("click", function(){// if the main menu button is clicked then 
@@ -465,5 +469,9 @@ mainMenuButton.addEventListener("click", function(){// if the main menu button i
     scoreDisplay.textContent = "SCORE: 0"; // to reset the score 
 })
 
+gameoveroverlay.addEventListener("click", function(){// if the game over overlay is clicked then 
 
+    gamePage.style.display = "none";// hid the game page 
+    scoreScreen.style.display = "block"// show the score screen 
+})
 
